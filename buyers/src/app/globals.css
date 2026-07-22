@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-50: #F2F4F1;
+  --color-brand-100: #E1E5DF;
+  --color-brand-400: #94A38F;
+  --color-brand-500: #7A8C74;
+  --color-brand-600: #62735C;
+  --color-brand-900: #2C3629;
+
+  --color-surface-bg: #F9F8F6;
+  --color-surface-card: #FFFFFF;
+  --color-surface-hover: #FDFCFB;
+
+  --color-dark-bg: #0F1110;
+  --color-dark-card: #161917;
+  --color-dark-hover: #1D211E;
+  --color-dark-border: #282D29;
+
+  --color-ink-muted: #8A8681;
+  --color-ink-base: #524F4B;
+  --color-ink-dark: #262422;
+
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-: 0.25rem;
+
+  --shadow-dense: 0 1px 2px rgba(38, 36, 34, 0.05), 0 1px 3px rgba(38, 36, 34, 0.02);
+  --shadow-dense-hover: 0 4px 12px rgba(38, 36, 34, 0.08), 0 2px 4px rgba(38, 36, 34, 0.04);
+  --shadow-dense-dark: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-dense-dark-hover: 0 4px 12px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.4);
+
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --animate-twinkle: twinkle 2s ease-in-out infinite;
+  --animate-twinkle-slow: twinkle 3s ease-in-out infinite 0.5s;
+  --animate-twinkle-fast: twinkle 1.5s ease-in-out infinite 1s;
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+}
+
+/* Custom Animations */
+@keyframes slide-up {
+  0% { transform: translateY(15px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.96); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-slide-up { animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-fade-in { animation: fade-in 0.3s ease-out forwards; }
+.animate-pop-in { animation: pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-100);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-400);
+}
+:where(.dark, .dark *) ::-webkit-scrollbar-thumb {
+  background: var(--color-dark-border);
+}
+:where(.dark, .dark *) ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-base);
+}
+
+.btn-press {
+  transition: transform 0.05s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn-press:active {
+  transform: scale(0.95);
+}
+
+/* Custom Radio Selection Cards */
+.payment-radio:checked + div {
+  border-color: var(--color-brand-500);
+  background-color: rgba(122, 140, 116, 0.03);
+  box-shadow: 0 0 0 1px var(--color-brand-500);
+}
+:where(.dark, .dark *) .payment-radio:checked + div {
+  background-color: rgba(122, 140, 116, 0.08);
+  border-color: var(--color-brand-400);
+  box-shadow: 0 0 0 1px var(--color-brand-400);
+}
+.payment-radio:checked + div .radio-indicator {
+  border-color: var(--color-brand-500);
+  background-color: var(--color-brand-500);
+}
+:where(.dark, .dark *) .payment-radio:checked + div .radio-indicator { 
+  border-color: var(--color-brand-400);
+  background-color: var(--color-brand-400);
+}
+.payment-radio:checked + div .radio-indicator::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px; height: 6px;
+  background: white;
+  border-radius: 50%;
+}
+
+/* Step Line Connectors */
+.step-container { position: relative; }
+.step-container::before {
+  content: '';
+  position: absolute;
+  left: 15px; /* Half of 30px icon width */
+  top: 40px;
+  bottom: -24px;
+  width: 1px;
+  background-color: var(--color-brand-100);
+  z-index: 0;
+}
+:where(.dark, .dark *) .step-container::before { background-color: var(--color-dark-border); }
+.step-container:last-child::before { display: none; }
+
+/* Receipt dash styling */
+.receipt-dash {
+  background-image: linear-gradient(to right, var(--color-brand-100) 50%, transparent 50%);
+  background-position: bottom;
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+}
+:where(.dark, .dark *) .receipt-dash {
+  background-image: linear-gradient(to right, var(--color-dark-border) 50%, transparent 50%);
+}
+

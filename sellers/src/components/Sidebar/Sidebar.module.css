@@ -1,0 +1,894 @@
+.sidebar {
+  width: 14rem;
+  background-color: var(--card-bg);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s, border-color 0.3s;
+}
+
+.header {
+  height: 3.5rem;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--border-color);
+  transition: border-color 0.3s;
+}
+
+.logoIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: var(--brand-500);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.logoIcon i {
+  color: white;
+  font-size: 0.875rem;
+}
+
+.logoText {
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.025em;
+}
+
+.navContainer {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.navSectionTitle {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 0.5rem;
+  margin-bottom: 0.375rem;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  padding: 0.375rem 0.5rem;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s, color 0.15s;
+  border: 1px solid transparent;
+}
+
+.navItem:hover {
+  background-color: var(--hover-bg);
+}
+
+:global(.dark) .navItem:hover {
+  color: var(--text-primary);
+}
+
+.navItemActive {
+  background-color: rgba(122, 140, 116, 0.1);
+  color: var(--brand-600);
+  font-weight: 500;
+}
+
+:global(.dark) .navItemActive {
+  color: var(--brand-400);
+  border-color: rgba(122, 140, 116, 0.1);
+}
+
+.navIcon {
+  font-size: 1.125rem;
+  margin-right: 0.5rem;
+  color: var(--text-muted);
+}
+
+.navItemActive .navIcon {
+  color: var(--brand-500);
+}
+
+:global(.dark) .navItemActive .navIcon {
+  color: var(--brand-400);
+}
+
+.badge {
+  margin-left: auto;
+  background-color: var(--border-color);
+  color: var(--text-secondary);
+  font-size: 10px;
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-sm);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.badgeActive {
+  background-color: var(--brand-100);
+  color: var(--brand-600);
+}
+
+:global(.dark) .badgeActive {
+  background-color: rgba(122, 140, 116, 0.2);
+  color: var(--brand-400);
+}
+
+.navSubItem {
+  display: block;
+  padding: 0.375rem 0.5rem 0.375rem 2rem;
+  font-size: 12px;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.15s, color 0.15s;
+  text-decoration: none;
+}
+
+.navSubItem:hover {
+  background-color: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.navSubItemActive {
+  background-color: rgba(122, 140, 116, 0.1);
+  color: var(--brand-600);
+  font-weight: 500;
+}
+
+:global(.dark) .navSubItemActive {
+  background-color: rgba(122, 140, 116, 0.05);
+  color: var(--brand-400);
+}
+
+.profileSection {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  background-color: transparent;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  user-select: none;
+}
+
+.profileSection:hover {
+  background-color: var(--hover-bg);
+}
+
+.profileSection:active {
+  transform: scale(0.98);
+}
+
+.profileAvatar {
+  position: relative;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
+.profileAvatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+}
+
+.profileStatus {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background-color: var(--brand-500);
+  border: 2px solid var(--card-bg);
+}
+
+.profileInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.profileName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profileRole {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profileClickIndicator {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.profileSection:hover .profileClickIndicator {
+  color: var(--text-secondary);
+}
+
+/* Modal Styling */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modalContent {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  width: 32rem;
+  max-width: 90vw;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modalHeader {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modalTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.closeButton {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.closeButton:hover {
+  background-color: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.modalTabs {
+  display: flex;
+  padding: 0 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--hover-bg);
+  gap: 1.5rem;
+}
+
+.modalTabButton {
+  background: transparent;
+  border: none;
+  padding: 1rem 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.modalTabButton:hover {
+  color: var(--text-primary);
+}
+
+.modalTabActive {
+  color: var(--brand-600);
+  font-weight: 600;
+}
+
+:global(.dark) .modalTabActive {
+  color: var(--brand-400);
+}
+
+.modalTabActive::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--brand-500);
+}
+
+:global(.dark) .modalTabActive::after {
+  background-color: var(--brand-400);
+}
+
+.modalBody {
+  padding: 1.5rem;
+  overflow-y: auto;
+  max-height: 70vh;
+}
+
+.formGroup {
+  margin-bottom: 1.25rem;
+}
+
+.formLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.formInput {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.formInput:focus {
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 2px rgba(122, 140, 116, 0.2);
+}
+
+.formInput:disabled {
+  background-color: var(--hover-bg);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.formTextarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 0.625rem 0.75rem;
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.formTextarea:focus {
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 2px rgba(122, 140, 116, 0.2);
+}
+
+.securitySettingItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.securitySettingItem:last-child {
+  border-bottom: none;
+}
+
+.securitySettingInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.securitySettingTitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.securitySettingDesc {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Custom switch toggle styling */
+.switchToggle {
+  position: relative;
+  display: inline-block;
+  width: 2.25rem;
+  height: 1.25rem;
+}
+
+.switchToggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.switchSlider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--border-color);
+  transition: .2s;
+  border-radius: 34px;
+}
+
+.switchSlider:before {
+  position: absolute;
+  content: "";
+  height: 0.875rem;
+  width: 0.875rem;
+  left: 3px;
+  bottom: 2.5px;
+  background-color: white;
+  transition: .2s;
+  border-radius: 50%;
+}
+
+.switchToggle input:checked + .switchSlider {
+  background-color: var(--brand-500);
+}
+
+.switchToggle input:checked + .switchSlider:before {
+  transform: translateX(1rem);
+}
+
+/* Success notification inside modal */
+.toastSuccess {
+  background-color: rgba(122, 140, 116, 0.1);
+  border: 1px solid rgba(122, 140, 116, 0.3);
+  color: var(--brand-700);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+:global(.dark) .toastSuccess {
+  color: var(--brand-400);
+}
+
+.modalFooter {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  background-color: var(--hover-bg);
+}
+
+.modalBtnPrimary {
+  background-color: var(--brand-500);
+  color: white;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.modalBtnPrimary:hover {
+  background-color: var(--brand-600);
+}
+
+.modalBtnPrimary:active {
+  transform: scale(0.97);
+}
+
+.modalBtnSecondary {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.1s;
+}
+
+.modalBtnSecondary:hover {
+  background-color: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.modalBtnSecondary:active {
+  transform: scale(0.97);
+}
+
+.sessionItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--hover-bg);
+  border: 1px solid var(--border-color);
+  margin-top: 0.5rem;
+}
+
+.sessionDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.sessionTitle {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.sessionMeta {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.sessionBadge {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: var(--brand-100);
+  color: var(--brand-700);
+  padding: 0.125rem 0.375rem;
+  border-radius: 2px;
+}
+
+:global(.dark) .sessionBadge {
+  background-color: rgba(122, 140, 116, 0.2);
+  color: var(--brand-400);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Sidebar Collapse States and Animations */
+
+.sidebarIcons {
+  width: 4.5rem !important;
+}
+
+.sidebarCollapsed {
+  width: 0 !important;
+  border-right: none !important;
+  overflow: hidden !important;
+}
+
+/* Adjustments inside icons-only mode */
+.sidebarIcons .logoText {
+  display: none !important;
+}
+
+.sidebarIcons .logoIcon {
+  margin-right: 0 !important;
+}
+
+.sidebarIcons .header {
+  justify-content: center !important;
+  padding: 0 !important;
+}
+
+.sidebarIcons .navSectionTitle {
+  display: none !important;
+}
+
+.sidebarIcons .navItem {
+  justify-content: center !important;
+  position: relative !important;
+  padding: 0.5rem !important;
+}
+
+.sidebarIcons .navItem span:not(.badgeFloating) {
+  display: none !important;
+}
+
+.sidebarIcons .navItem .navIcon {
+  margin-right: 0 !important;
+  font-size: 1.25rem !important;
+}
+
+.sidebarIcons .navSubItem {
+  padding: 0.5rem !important;
+  display: flex !important;
+  justify-content: center !important;
+  position: relative !important;
+}
+
+.sidebarIcons .profileInfo,
+.sidebarIcons .profileClickIndicator {
+  display: none !important;
+}
+
+.sidebarIcons .profileSection {
+  justify-content: center !important;
+  padding: 0.75rem 0 !important;
+}
+
+/* Inline styling for subnavigation items in icons-only mode */
+.sidebarIcons .subItemsList {
+  display: flex !important;
+  flex-direction: column !important;
+  margin-top: 0.25rem !important;
+  padding: 0 !important;
+  position: static !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  width: 100% !important;
+}
+
+/* Hide the connecting line/bar in icon-only mode */
+.sidebarIcons .subItemsList > div {
+  display: none !important;
+}
+
+.sidebarIcons .navGroup {
+  position: relative !important;
+}
+
+.sidebarIcons .navSubItem {
+  padding: 0.5rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.sidebarIcons .navSubItem span {
+  display: none !important;
+}
+
+/* Subitem icon styling */
+.navSubIcon {
+  display: none;
+}
+
+.sidebarIcons .navSubIcon {
+  display: inline-block !important;
+  font-size: 1.1rem !important;
+  color: var(--text-muted) !important;
+  margin: 0 !important;
+  transition: color 0.15s ease;
+}
+
+.sidebarIcons .navSubItemActive .navSubIcon {
+  color: var(--brand-500) !important;
+}
+
+.sidebarIcons .navItem i[class*="caret"] {
+  display: none !important;
+}
+
+.sidebarIcons .navItem img {
+  margin-right: 0 !important;
+}
+
+/* Collapse Actions Container */
+.collapseContainer {
+  padding: 0.5rem;
+  border-top: 1px solid var(--border-color);
+  background-color: transparent;
+}
+
+.collapseActions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.collapseBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.collapseBtn:hover {
+  background-color: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.hideBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hideBtn:hover {
+  background-color: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.collapseActionsIcons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.collapseBtnIcon,
+.hideBtnIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.collapseBtnIcon:hover,
+.hideBtnIcon:hover {
+  background-color: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+/* Floating Expand Button (shown when collapsed) */
+.floatingExpandBtn {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--brand-600);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+  z-index: 1000;
+  transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+:global(.dark) .floatingExpandBtn {
+  color: var(--brand-400);
+}
+
+.floatingExpandBtn:hover {
+  transform: scale(1.1);
+  background-color: var(--hover-bg);
+}
+
+.floatingExpandBtn:active {
+  transform: scale(0.95);
+}
+
+/* Mobile responsive overlay */
+.sidebarOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(4px);
+  z-index: 9998;
+  animation: fadeIn 0.2s ease-out;
+}
+
+/* Mobile specific styling overrides */
+@media (max-width: 767px) {
+  .sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    z-index: 9999 !important;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+    height: 100% !important;
+  }
+}
+
+/* Floating badging for icon mode */
+.badgeFloating {
+  position: absolute !important;
+  top: 0.125rem !important;
+  right: 0.125rem !important;
+  background-color: var(--brand-500) !important;
+  color: white !important;
+  font-size: 8px !important;
+  font-weight: 700 !important;
+  padding: 0.125rem 0.25rem !important;
+  border-radius: 9999px !important;
+  min-width: 14px !important;
+  height: 14px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  box-shadow: 0 0 0 2px var(--card-bg) !important;
+  z-index: 10 !important;
+}
+
+:global(.dark) .badgeFloating {
+  box-shadow: 0 0 0 2px var(--card-bg) !important;
+}

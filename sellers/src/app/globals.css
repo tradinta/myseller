@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-900: var(--brand-900);
+
+  --color-ink-dark: var(--text-primary);
+  --color-ink-base: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-surface-bg: var(--bg-color);
+  --color-dark-bg: var(--card-bg);
+  --color-dark-hover: var(--hover-bg);
+  --color-dark-border: var(--border-color);
+  --color-dark-card: var(--card-bg);
+}
+
+:root {
+  /* Brand */
+  --brand-50: #F2F4F1;
+  --brand-100: #E1E5DF;
+  --brand-400: #94A38F;
+  --brand-500: #7A8C74;
+  --brand-600: #62735C;
+  --brand-900: #2C3629;
+
+  /* Backgrounds & Surfaces */
+  --bg-color: #F5F4F1;
+  --card-bg: #FFFFFF;
+  --hover-bg: #FDFCFB;
+  --border-color: #E5E7EB; /* gray-200 equivalent */
+
+  /* Text Colors */
+  --text-primary: #262422; /* ink-dark */
+  --text-secondary: #524F4B; /* ink-base */
+  --text-muted: #8A8681; /* ink-muted */
+
+  /* Status Colors */
+  --status-pending-bg: #FDF3E1;
+  --status-pending-text: #B87503;
+  --status-processing-bg: #E6F0F9;
+  --status-processing-text: #216298;
+  --status-shipped-bg: #EBF4EA;
+  --status-shipped-text: #3A7033;
+  --status-cancelled-bg: #F9E8E8;
+  --status-cancelled-text: #9B2A2A;
+
+  /* Shadows */
+  --shadow-dense: 0 1px 2px rgba(38, 36, 34, 0.05), 0 1px 3px rgba(38, 36, 34, 0.02);
+
+  /* Shared Radii */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+}
+
+.dark {
+  /* Dark Mode Backgrounds & Surfaces */
+  --bg-color: #0F1110;
+  --card-bg: #161917;
+  --hover-bg: #1D211E;
+  --border-color: #282D29;
+
+  /* Dark Mode Text Colors */
+  --text-primary: #F3F4F6; /* gray-100 */
+  --text-secondary: #9CA3AF; /* gray-400 */
+  --text-muted: #6B7280; /* gray-500 */
+
+  /* Dark Shadows */
+  --shadow-dense: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.2);
+
+  /* Status Colors Adjustments for Dark Mode */
+  --status-pending-bg: rgba(245, 158, 11, 0.1);
+  --status-pending-text: #fbbf24; /* amber-400 */
+  --status-processing-bg: rgba(59, 130, 246, 0.1);
+  --status-processing-text: #60a5fa; /* blue-400 */
+  --status-shipped-bg: rgba(122, 140, 116, 0.1);
+  --status-shipped-text: #94A38F; /* brand-400 */
+  --status-cancelled-bg: rgba(239, 68, 68, 0.1);
+  --status-cancelled-text: #f87171; /* red-400 */
+}
+
+/* Global Reset & Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Keep default browser font size (16px) so 1rem = 16px like in Tailwind */
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-size: 13px; /* Only body gets the 13px base size */
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+  color: inherit;
+}
+
+/* Utility Classes */
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brand-100);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-400);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Micro-interactions */
+.btn-press {
+  transition: transform 0.05s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn-press:active {
+  transform: scale(0.95);
+}
+
+/* Checkbox Styling */
+input[type="checkbox"] {
+  appearance: none;
+  background-color: var(--card-bg);
+  margin: 0;
+  font: inherit;
+  color: currentColor;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: all 0.1s ease-in-out;
+}
+input[type="checkbox"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  box-shadow: inset 1em 1em white;
+  background-color: white;
+  transform-origin: center;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+input[type="checkbox"]:checked {
+  background-color: var(--brand-500);
+  border-color: var(--brand-500);
+}
+input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+/* Animations */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+.animate-twinkle { animation: twinkle 2s ease-in-out infinite; }
+.animate-twinkle-slow { animation: twinkle 3s ease-in-out infinite 0.5s; }
+.animate-twinkle-fast { animation: twinkle 1.5s ease-in-out infinite 1s; }
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* Sophia Agent Bubble Styles */
+.sophia-bubble {
+  background: linear-gradient(145deg, rgba(255,255,255,1) 0%, rgba(249,250,251,1) 100%);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  box-shadow: 0 4px 6px -1px rgba(168, 85, 247, 0.05), 0 2px 4px -1px rgba(168, 85, 247, 0.03);
+}
+.dark .sophia-bubble {
+  background: linear-gradient(145deg, #161917 0%, #121413 100%);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.4);
+}
+
+.user-bubble {
+  background-color: #F2F4F1;
+  color: #262422;
+  border: 1px solid #E1E5DF;
+}
+.dark .user-bubble {
+  background-color: #2C3629;
+  color: #F3F4F6;
+  border: 1px solid #282D29;
+}

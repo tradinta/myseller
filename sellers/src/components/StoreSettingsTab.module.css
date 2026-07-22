@@ -1,0 +1,464 @@
+.settingsWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Header & Save Action Panel */
+.settingsHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .settingsHeader {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.settingsTitleBlock h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  margin: 0 0 0.25rem 0;
+}
+
+.settingsTitleBlock p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.settingsActionHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: var(--hover-bg);
+  padding: 0.375rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.btnDiscard {
+  padding: 0.375rem 1rem;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.btnDiscard:hover {
+  color: var(--text-primary);
+}
+
+.btnSaveState {
+  padding: 0.375rem 1rem;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bg-color);
+  background-color: var(--text-primary);
+  border: none;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+}
+
+.btnSaveState:hover {
+  background-color: #000000;
+  color: #FFFFFF;
+}
+
+/* Card Structures */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(38, 36, 34, 0.05);
+}
+
+.cardHeader {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--hover-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cardHeader h2 {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.cardCounter {
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-muted);
+  background-color: var(--border-color);
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-xs);
+}
+
+.cardBody {
+  padding: 0;
+}
+
+.cardBodyText {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin: 0 0 1.25rem 0;
+}
+
+/* Toggles and lists */
+.toggleRow {
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.15s ease;
+}
+
+.toggleRow:last-child {
+  border-bottom: none;
+}
+
+.toggleRow:hover {
+  background-color: var(--hover-bg);
+}
+
+.toggleLabelBlock {
+  display: flex;
+  flex-direction: column;
+  padding-right: 1.5rem;
+}
+
+.toggleTitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+}
+
+.recommendBadge {
+  background-color: rgba(122, 140, 116, 0.1);
+  color: var(--brand-500);
+  border: 1px solid rgba(122, 140, 116, 0.2);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-xs);
+  margin-left: 0.5rem;
+}
+
+.toggleSubtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: 0.125rem;
+}
+
+/* Custom toggles */
+.customToggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.toggleInput {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggleLabelBg {
+  width: 2.25rem;
+  height: 1.25rem;
+  background-color: var(--border-color);
+  border-radius: 9999px;
+  transition: background-color 0.2s ease;
+  position: relative;
+}
+
+.toggleInput:checked + .toggleLabelBg {
+  background-color: var(--brand-500);
+}
+
+.toggleLabelBg::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 0.875rem;
+  height: 0.875rem;
+  background-color: #FFFFFF;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.toggleInput:checked + .toggleLabelBg::after {
+  transform: translateX(1rem);
+}
+
+/* The Trophy Case Layout */
+.trophyGrid {
+  display: grid;
+  grid-template-cols: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .trophyGrid {
+    grid-template-cols: repeat(2, 1fr);
+  }
+}
+
+.trophyCard {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  transition: box-shadow 0.2s ease;
+}
+
+.trophyCard:hover {
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+}
+
+.trophyCardActive::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--brand-500);
+}
+
+.trophyLeft {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.trophyIconContainer {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--hover-bg) 0%, var(--border-color) 100%);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.trophyIconContainerGreen {
+  background: linear-gradient(135deg, var(--brand-100) 0%, var(--brand-50) 100%);
+  border-color: var(--brand-200);
+  color: var(--brand-600);
+}
+
+.trophyIconContainerAmber {
+  background: linear-gradient(135deg, #FDE68A 0%, #FEF3C7 100%);
+  border-color: #FCD34D;
+  color: #D97706;
+}
+
+.trophyIconContainerPurple {
+  background: linear-gradient(135deg, #E9D5FF 0%, #F3E8FF 100%);
+  border-color: #D8B4FE;
+  color: #9333EA;
+}
+
+.trophyIconContainerGray {
+  background-color: var(--border-color);
+  color: var(--text-muted);
+}
+
+.trophyDetails {
+  display: flex;
+  flex-direction: column;
+}
+
+.trophyTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.trophyTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.trophyVerifyIcon {
+  color: var(--brand-500);
+  font-size: 12px;
+}
+
+.trophyLockIcon {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.trophyDesc {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.trophyCardLocked {
+  background-color: var(--hover-bg);
+  border-style: dashed;
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Danger Zone (Operational Lifecycle) */
+.dangerCard {
+  border-color: rgba(239, 68, 68, 0.25);
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(239, 68, 68, 0.02) 10px, rgba(239, 68, 68, 0.02) 20px);
+}
+
+.dangerHeader {
+  background-color: rgba(239, 68, 68, 0.08);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.15);
+  padding: 1rem;
+}
+
+.dangerHeader h2 {
+  font-size: 11px;
+  font-weight: 700;
+  color: #EF4444;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+.dangerBody {
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+}
+
+.dangerActionRow {
+  padding: 1.25rem;
+  border-bottom: 1px solid rgba(239, 68, 68, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .dangerActionRow {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.dangerActionRow:last-child {
+  border-bottom: none;
+}
+
+.dangerActionRowDestructive {
+  background-color: rgba(239, 68, 68, 0.04);
+}
+
+.dangerTitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.dangerTitleDestructive {
+  color: #EF4444;
+  font-weight: 700;
+}
+
+.dangerSubtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: 0.125rem;
+}
+
+.dangerSubtitleDestructive {
+  color: rgba(239, 68, 68, 0.8);
+}
+
+.dangerBtn {
+  padding: 0.5rem 1rem;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.dangerBtn:hover {
+  background-color: var(--hover-bg);
+}
+
+.dangerBtnOutlineRed {
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #EF4444;
+}
+
+.dangerBtnOutlineRed:hover {
+  background-color: rgba(239, 68, 68, 0.08);
+}
+
+.dangerBtnRed {
+  background-color: #EF4444;
+  border-color: transparent;
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.dangerBtnRed:hover {
+  background-color: #DC2626;
+}

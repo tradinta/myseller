@@ -1,0 +1,9 @@
+{
+  "name": "myseller-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "start": "pnpm -r --parallel start"
+  }
+}

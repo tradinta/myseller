@@ -1,0 +1,140 @@
+.container {
+  flex: 1; display: flex; flex-direction: column; min-width: 0; background-color: #FAFAFA; transition: background-color 0.3s; overflow: hidden;
+}
+:global(.dark) .container { background-color: #121413; }
+
+.header {
+  height: 3.5rem; background-color: var(--card-bg); border-bottom: 1px solid var(--border-color);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 1.5rem; flex-shrink: 0; z-index: 20; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.breadcrumb { display: flex; flex-direction: column; }
+.breadcrumbPath { display: flex; align-items: center; gap: 0.375rem; font-size: 11px; color: var(--text-muted); font-weight: 500; letter-spacing: 0.025em; }
+.breadcrumbPath span { cursor: pointer; transition: color 0.2s; }
+.breadcrumbPath span:hover { color: var(--text-primary); }
+.breadcrumbActive { color: var(--brand-600); }
+:global(.dark) .breadcrumbActive { color: var(--brand-400); }
+.breadcrumbSep { color: rgba(122, 140, 116, 0.3); pointer-events: none; }
+
+.headerActions { display: flex; align-items: center; gap: 0.75rem; }
+.iconBtn {
+  width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+  color: var(--text-secondary); background-color: var(--card-bg); cursor: pointer; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); transition: transform 0.05s ease, background-color 0.15s ease; position: relative; overflow: hidden;
+}
+.iconBtn:active { transform: scale(0.96); }
+.iconBtn:hover { background-color: var(--hover-bg); }
+
+.divider { height: 1rem; width: 1px; background-color: var(--border-color); }
+
+.btnPrimary {
+  background-color: var(--brand-500); color: white; padding: 0.375rem 0.75rem; border-radius: var(--radius-sm); font-weight: 500; font-size: 12px;
+  display: flex; align-items: center; gap: 0.375rem; border: none; cursor: pointer; transition: background-color 0.15s, transform 0.05s; box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.btnPrimary:hover { background-color: var(--brand-600); }
+.btnPrimary:active { transform: scale(0.96); }
+
+.body { flex: 1; padding: 1.5rem; display: flex; flex-direction: column; min-height: 0; overflow-y: auto; position: relative; }
+
+@keyframes customFadeInUp {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.staggerAnim > * { opacity: 0; }
+.staggerAnim > *:nth-child(1) { animation: customFadeInUp 0.3s ease-out 0.05s forwards; }
+.staggerAnim > *:nth-child(2) { animation: customFadeInUp 0.3s ease-out 0.10s forwards; }
+.staggerAnim > *:nth-child(3) { animation: customFadeInUp 0.3s ease-out 0.15s forwards; }
+
+.gridCards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; flex-shrink: 0; z-index: 10; }
+
+.metricCard {
+  background-color: var(--card-bg); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);
+  box-shadow: 0 1px 2px rgba(38, 36, 34, 0.05), 0 1px 3px rgba(38, 36, 34, 0.02); display: flex; flex-direction: column; position: relative; overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+:global(.dark) .metricCard { box-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.2); }
+.metricCard:hover { transform: translateY(-2px); }
+
+.metricHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; position: relative; z-index: 10; }
+.metricTitle { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.metricValueRow { display: flex; align-items: baseline; gap: 0.5rem; position: relative; z-index: 10; }
+.metricValue { font-size: 1.5rem; font-weight: 600; color: var(--text-primary); letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+
+.metricSub { margin-top: 0.5rem; font-size: 11px; font-weight: 500; color: var(--text-muted); display: flex; align-items: center; position: relative; z-index: 10; }
+.metricSubBrand { color: var(--brand-600); }
+:global(.dark) .metricSubBrand { color: var(--brand-400); }
+
+/* Main Section Layout */
+.sectionLayout { display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 1.5rem; flex: 1; min-height: 0; }
+
+.mainPanel { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.sidePanel { display: flex; flex-direction: column; gap: 1rem; }
+
+.panelTitle { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem; }
+
+/* Matrix Table styling */
+.matrixCard {
+  background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+  box-shadow: 0 1px 2px rgba(38, 36, 34, 0.05), 0 1px 3px rgba(38, 36, 34, 0.02); overflow: hidden;
+  display: flex; flex-direction: column;
+}
+:global(.dark) .matrixCard { box-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.2); }
+
+.matrixHeader {
+  padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; background-color: #FAFAFA;
+}
+:global(.dark) .matrixHeader { background-color: #161917; }
+.matrixTitle { font-size: 13px; font-weight: 600; color: var(--text-primary); margin: 0; }
+
+.matrixScroll { overflow: auto; }
+
+.table { width: 100%; text-align: left; border-collapse: collapse; white-space: nowrap; }
+.table th {
+  padding: 0.625rem 1rem; border-bottom: 1px solid var(--border-color); font-size: 10px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;
+  background-color: #FAFAFA;
+}
+:global(.dark) .table th { background-color: #161917; }
+.table td { padding: 0.75rem 1rem; font-size: 12px; border-bottom: 1px solid var(--border-color); }
+.tableRow:hover { background-color: var(--hover-bg); }
+
+.cellScope { display: flex; flex-direction: column; }
+.scopeTitle { font-weight: 500; color: var(--text-primary); }
+.scopeDesc { font-size: 10px; color: var(--text-muted); margin-top: 0.125rem; }
+
+.matrixIndicator { display: flex; align-items: center; justify-content: center; width: 100%; }
+
+.iconCheck { color: var(--brand-600); font-size: 16px; }
+:global(.dark) .iconCheck { color: var(--brand-400); }
+.iconPartial { color: #B87503; font-size: 16px; }
+:global(.dark) .iconPartial { color: #fbbf24; }
+.iconClose { color: #dc2626; opacity: 0.4; font-size: 16px; }
+:global(.dark) .iconClose { color: #f87171; }
+
+/* Side Panel Cards */
+.sideCard {
+  background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-sm);
+  padding: 0.875rem; display: flex; flex-direction: column; gap: 0.75rem;
+  box-shadow: 0 1px 2px rgba(38, 36, 34, 0.05), 0 1px 3px rgba(38, 36, 34, 0.02);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+:global(.dark) .sideCard { box-shadow: 0 1px 2px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.2); }
+.sideCard:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+
+.sideCardHeader { display: flex; align-items: center; justify-content: space-between; }
+.sideCardTitle { font-size: 13px; font-weight: 600; color: var(--text-primary); margin: 0; display: flex; align-items: center; gap: 0.5rem; }
+.badgeSystem { background-color: #F2F4F1; color: var(--text-secondary); border: 1px solid var(--border-color); font-size: 9px; padding: 0.125rem 0.375rem; border-radius: 2px; }
+:global(.dark) .badgeSystem { background-color: #282D29; }
+.badgeCustom { background-color: #E6F0F9; color: #216298; border: 1px solid #C9E1F5; font-size: 9px; padding: 0.125rem 0.375rem; border-radius: 2px; }
+:global(.dark) .badgeCustom { background-color: rgba(33, 98, 152, 0.1); color: #63A4D9; border-color: rgba(33, 98, 152, 0.2); }
+
+.sideCardBody { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+.sideCardFooter { display: flex; justify-content: space-between; align-items: center; margin-top: 0.25rem; font-size: 11px; color: var(--text-secondary); }
+
+.activeRoleCard { border-color: var(--brand-500); box-shadow: 0 0 0 1px var(--brand-500); }
+
+/* Theme Toggle */
+.themeToggle { position: relative; overflow: hidden; }
+.twinkleLayer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+:global(.dark) .twinkleLayer { opacity: 1; }
+.star1 { position: absolute; fill: currentColor; top: 6px; left: 6px; width: 6px; height: 6px; color: #fef08a; animation: twinkle 2s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }

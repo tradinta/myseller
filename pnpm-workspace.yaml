@@ -1,0 +1,6 @@
+packages:
+  - 'sellers'
+  - 'buyers'
+  - 'api'
+  - 'staff'
+  - 'moderator'

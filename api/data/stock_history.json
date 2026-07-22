@@ -1,0 +1,18 @@
+[
+  {
+    "productId": "cmro73m9c000008urxkdf51lh",
+    "productTitle": "SAMSUNG S6",
+    "oldQuantity": 96,
+    "newQuantity": 106,
+    "change": "+10",
+    "timestamp": "2026-07-19T09:09:20.067Z"
+  },
+  {
+    "productId": "cmro73m9c000008urxkdf51lh",
+    "productTitle": "SAMSUNG S6",
+    "oldQuantity": 106,
+    "newQuantity": 66,
+    "change": "-40",
+    "timestamp": "2026-07-19T09:12:10.382Z"
+  }
+]

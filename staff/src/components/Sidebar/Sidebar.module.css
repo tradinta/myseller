@@ -1,0 +1,164 @@
+.sidebar {
+  width: 240px;
+  background-color: var(--card-bg, #161917);
+  border-right: 1px solid var(--border-color, #282D29);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+  font-family: inherit;
+  transition: width 0.2s ease-in-out;
+  position: relative;
+  z-index: 40;
+}
+
+.sidebarIcons {
+  width: 64px;
+}
+
+.sidebarCollapsed {
+  width: 0px;
+  overflow: hidden;
+  border-right: none;
+}
+
+.header {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--border-color, #282D29);
+  gap: 0.75rem;
+}
+
+.logoIcon {
+  width: 28px;
+  height: 28px;
+  background-color: var(--brand-500, #10B981);
+  color: white;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.logoText {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-primary, #F3F4F6);
+  letter-spacing: -0.01em;
+}
+
+.navContainer {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.navSectionTitle {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted, #6B7280);
+  margin-bottom: 0.375rem;
+  padding: 0 0.5rem;
+  font-family: monospace;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary, #D1D5DB);
+  text-decoration: none;
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+}
+
+.navItem:hover {
+  background-color: var(--hover-bg, #1C201D);
+  color: var(--text-primary, #FFFFFF);
+}
+
+.navItemActive {
+  background-color: var(--brand-500, #10B981);
+  color: #FFFFFF !important;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.navIcon {
+  font-size: 18px;
+  color: var(--brand-500, #10B981);
+}
+
+.navItemActive .navIcon {
+  color: #FFFFFF !important;
+}
+
+.profileSection {
+  padding: 0.875rem 1rem;
+  border-top: 1px solid var(--border-color, #282D29);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.profileSection:hover {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.profileAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(16, 185, 129, 0.1);
+  color: var(--brand-500, #10B981);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  border: 1px solid var(--border-color, #282D29);
+  overflow: hidden;
+}
+
+.profileAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profileInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.profileName {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary, #F3F4F6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profileRole {
+  font-size: 10px;
+  color: var(--brand-500, #10B981);
+  font-weight: 500;
+}

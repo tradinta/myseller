@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySeller | Add Product Wizard</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#F2F4F1',
+                            100: '#E1E5DF',
+                            400: '#94A38F',
+                            500: '#7A8C74',
+                            600: '#62735C',
+                            900: '#2C3629',
+                        },
+                        surface: {
+                            bg: '#F8F7F4',
+                            card: '#FFFFFF',
+                            hover: '#FDFCFB',
+                        },
+                        dark: {
+                            bg: '#0B0D0C',
+                            card: '#121513',
+                            hover: '#191E1A',
+                            border: '#222823',
+                        },
+                        ink: {
+                            muted: '#8A8681',
+                            base: '#524F4B',
+                            dark: '#262422',
+                        }
+                    },
+                    borderRadius: {
+                        'xs': '0.125rem',
+                        'sm': '0.375rem',
+                        DEFAULT: '0.5rem',
+                        'lg': '0.75rem',
+                        'xl': '1rem',
+                    },
+                    boxShadow: {
+                        'dense': '0 1px 2px rgba(38, 36, 34, 0.05), 0 1px 3px rgba(38, 36, 34, 0.02)',
+                        'dense-dark': '0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.2)',
+                        'card-hover': '0 12px 24px -10px rgba(38, 36, 34, 0.12), 0 4px 12px -5px rgba(38, 36, 34, 0.04)',
+                        'card-hover-dark': '0 12px 24px -10px rgba(0, 0, 0, 0.6), 0 4px 12px -5px rgba(0, 0, 0, 0.4)',
+                        'glow': '0 0 20px rgba(122, 140, 116, 0.15)',
+                    },
+                    keyframes: {
+                        twinkle: {
+                            '0%, 100%': { opacity: 0.2, transform: 'scale(0.8)' },
+                            '50%': { opacity: 1, transform: 'scale(1.2)' },
+                        },
+                        pingSlow: {
+                            '75%, 100%': { transform: 'scale(2)', opacity: '0' }
+                        },
+                        slideInRight: {
+                            '0%': { opacity: 0, transform: 'translateX(24px)' },
+                            '100%': { opacity: 1, transform: 'translateX(0)' }
+                        },
+                        slideInLeft: {
+                            '0%': { opacity: 0, transform: 'translateX(-24px)' },
+                            '100%': { opacity: 1, transform: 'translateX(0)' }
+                        },
+                        popIn: {
+                            '0%': { opacity: 0, transform: 'scale(0.96)' },
+                            '100%': { opacity: 1, transform: 'scale(1)' }
+                        },
+                        spinSlow: {
+                            '100%': { transform: 'rotate(360deg)' }
+                        },
+                        shake: {
+                            '0%, 100%': { transform: 'translateX(0)' },
+                            '10%, 30%, 50%, 70%, 90%': { transform: 'translateX(-4px)' },
+                            '20%, 40%, 60%, 80%': { transform: 'translateX(4px)' }
+                        }
+                    },
+                    animation: {
+                        'twinkle': 'twinkle 2s ease-in-out infinite',
+                        'ping-slow': 'pingSlow 2s cubic-bezier(0, 0, 0.2, 1) infinite',
+                        'slide-in-right': 'slideInRight 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'slide-in-left': 'slideInLeft 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'pop-in': 'popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'spin-slow': 'spinSlow 2s linear infinite',
+                        'shake': 'shake 0.5s cubic-bezier(.36,.07,.19,.97) both'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #E1E5DF; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A38F; }
+        .dark ::-webkit-scrollbar-thumb { background: #282D29; }
+        .dark ::-webkit-scrollbar-thumb:hover { background: #4B5563; }
+
+        .btn-press { transition: transform 0.05s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease; }
+        .btn-press:active:not(:disabled) { transform: scale(0.97); }
+        .btn-press:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .card-lift { transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease; }
+        .card-lift:hover:not(.selected) { transform: translateY(-3px); }
+
+        /* Category Selection Styles */
+        .category-card { cursor: pointer; }
+        .category-card.selected {
+            border-color: #7A8C74;
+            background-color: rgba(122, 140, 116, 0.05);
+            box-shadow: 0 0 0 1px #7A8C74, 0 8px 16px -8px rgba(122, 140, 116, 0.2);
+        }
+        .dark .category-card.selected {
+            background-color: rgba(122, 140, 116, 0.08);
+            border-color: #94A38F;
+        }
+        .category-card .check-icon { opacity: 0; transform: scale(0.6); transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .category-card.selected .check-icon { opacity: 1; transform: scale(1); }
+
+        /* Step Transitions */
+        .step-content { display: none; }
+        .step-content.active-forward { display: block; animation: slideInRight 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .step-content.active-backward { display: block; animation: slideInLeft 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* Drag & Drop Zone */
+        .drop-zone { transition: all 0.2s ease; }
+        .drop-zone.dragover { border-color: #7A8C74; background-color: rgba(122, 140, 116, 0.05); }
+
+        /* Custom Input Focus */
+        .premium-input:focus { outline: none; border-color: #7A8C74; box-shadow: 0 0 0 3px rgba(122, 140, 116, 0.15); }
+        .dark .premium-input:focus { border-color: #94A38F; box-shadow: 0 0 0 3px rgba(148, 163, 143, 0.2); }
+
+        /* Stepper Line Fill */
+        .stepper-line { transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        /* Custom Toggle */
+        .toggle-checkbox:checked { right: 0; border-color: #7A8C74; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #7A8C74; }
+        .toggle-checkbox:checked + .toggle-label:after { transform: translateX(100%); border-color: white; }
+        .toggle-label { transition: background-color 0.2s ease-in-out; }
+        .toggle-label:after { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        /* Overlay */
+        .overlay { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; backdrop-filter: blur(8px); }
+        .overlay.active { opacity: 1; pointer-events: auto; }
+
+        /* Tooltip */
+        .has-tooltip { position: relative; cursor: help; }
+        .has-tooltip .tooltip { visibility: hidden; opacity: 0; transition: opacity 0.2s, visibility 0.2s; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(-4px); white-space: normal; z-index: 50; }
+        .has-tooltip:hover .tooltip { visibility: visible; opacity: 1; transform: translateX(-50%) translateY(-8px); }
+
+        .error-border { border-color: #ef4444 !important; box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important; }
+        
+        /* Premium radial background glow */
+        .mesh-gradient {
+            background-image: radial-gradient(at 10% 20%, rgba(122, 140, 116, 0.05) 0px, transparent 50%),
+                              radial-gradient(at 90% 80%, rgba(148, 163, 143, 0.04) 0px, transparent 50%);
+        }
+        .dark .mesh-gradient {
+            background-image: radial-gradient(at 10% 20%, rgba(122, 140, 116, 0.08) 0px, transparent 40%),
+                              radial-gradient(at 90% 80%, rgba(22, 25, 23, 0.5) 0px, transparent 50%);
+        }
+    </style>
+
+    <script>
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+    </script>
+</head>
+<body class="bg-surface-bg dark:bg-dark-bg text-ink-dark dark:text-gray-100 font-sans text-[13px] antialiased flex h-screen overflow-hidden transition-colors duration-300 mesh-gradient">
+
+    <!-- Navigation Sidebar -->
+    <aside class="w-60 bg-surface-card dark:bg-dark-card border-r border-gray-200/80 dark:border-dark-border flex flex-col shrink-0 transition-colors duration-300 relative z-30">
+        <div class="h-14 flex items-center px-5 border-b border-gray-200/80 dark:border-dark-border transition-colors duration-300">
+            <div class="w-6 h-6 bg-brand-500 rounded-sm flex items-center justify-center mr-2.5 shadow-sm relative overflow-hidden group">
+                <div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></div>
+                <i class="ph-fill ph-storefront text-white text-xs relative z-10"></i>
+            </div>
+            <span class="font-semibold text-[14px] tracking-tight">MySeller Dashboard</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-5 px-3 space-y-6">
+            <div>
+                <div class="text-[10px] font-semibold text-ink-muted dark:text-gray-500 uppercase tracking-wider px-2.5 mb-2">Catalog</div>
+                <div>
+                    <button class="w-full flex items-center justify-between px-2.5 py-2 text-ink-base dark:text-gray-400 rounded transition-colors group pointer-events-none">
+                        <div class="flex items-center text-ink-dark dark:text-gray-200 font-medium">
+                            <i class="ph-fill ph-package text-lg mr-2.5 text-brand-500 dark:text-brand-400"></i>
+                            Products
+                        </div>
+                        <i class="ph ph-caret-down text-[10px] rotate-180 text-brand-500"></i>
+                    </button>
+                    <div class="flex flex-col mt-1 space-y-1 relative">
+                        <div class="absolute left-4 top-1.5 bottom-1.5 w-[1px] bg-gray-200/80 dark:bg-dark-border"></div>
+                        <div class="absolute left-[15px] top-[47px] w-[3px] h-3 bg-brand-500 rounded-r-xs z-10 transition-all duration-300"></div>
+                        
+                        <a href="#" class="pl-8 pr-2.5 py-1.5 text-[12px] text-ink-base dark:text-gray-400 hover:text-ink-dark dark:hover:text-gray-200 hover:bg-surface-bg dark:hover:bg-dark-hover rounded transition-colors block">All Products</a>
+                        <a href="#" class="pl-8 pr-2.5 py-1.5 text-[12px] text-ink-base dark:text-gray-400 hover:text-ink-dark dark:hover:text-gray-200 hover:bg-surface-bg dark:hover:bg-dark-hover rounded transition-colors block">Inventory</a>
+                        <a href="#" class="pl-8 pr-2.5 py-1.5 text-[12px] bg-brand-50 dark:bg-brand-500/10 text-brand-900 dark:text-brand-300 font-semibold rounded transition-colors block flex items-center justify-between">
+                            Add Product
+                            <span class="bg-brand-500 text-white text-[9px] px-1.5 py-0.5 rounded-xs font-bold tracking-wide">NEW</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="#" class="flex items-center px-2.5 py-2 text-ink-base dark:text-gray-400 hover:bg-surface-bg dark:hover:bg-dark-hover dark:hover:text-gray-200 rounded transition-colors group mt-1">
+                    <i class="ph ph-tag text-lg mr-2.5 text-ink-muted dark:text-gray-500 group-hover:text-ink-dark dark:group-hover:text-gray-300 transition-colors"></i>
+                    Collections
+                </a>
+            </div>
+            
+            <div>
+                <div class="text-[10px] font-semibold text-ink-muted dark:text-gray-500 uppercase tracking-wider px-2.5 mb-2">Operations</div>
+                <a href="#" class="flex items-center px-2.5 py-2 text-ink-base dark:text-gray-400 hover:bg-surface-bg dark:hover:bg-dark-hover dark:hover:text-gray-200 rounded transition-colors group">
+                    <i class="ph ph-shopping-cart text-lg mr-2.5 text-ink-muted dark:text-gray-500 group-hover:text-ink-dark dark:group-hover:text-gray-300 transition-colors"></i>
+                    Orders
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 flex flex-col min-w-0 bg-[#F9F8F6] dark:bg-[#0A0C0B] transition-colors duration-300 relative">
+        
+        <!-- Header -->
+        <header class="h-14 bg-surface-card dark:bg-dark-card border-b border-gray-200/80 dark:border-dark-border flex items-center justify-between px-6 shrink-0 transition-colors duration-300 z-20 shadow-[0_1px_2px_rgba(0,0,0,0.02)] relative">
+            <div class="flex flex-col">
+                <div class="flex items-center space-x-2 text-[11px] text-ink-muted dark:text-gray-500 font-medium tracking-wide">
+                    <span class="hover:text-ink-base dark:hover:text-gray-300 cursor-pointer transition-colors">Catalog</span>
+                    <i class="ph ph-caret-right text-[8px] text-brand-500/40"></i>
+                    <span class="hover:text-ink-base dark:hover:text-gray-300 cursor-pointer transition-colors">Products</span>
+                    <i class="ph ph-caret-right text-[8px] text-brand-500/40"></i>
+                    <span class="text-brand-600 dark:text-brand-400 font-semibold">New Wizard</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-3">
+                <div class="flex items-center text-[11px] text-ink-muted dark:text-gray-500 font-medium mr-2 transition-opacity duration-300" id="autosave-indicator">
+                    <i class="ph ph-cloud-check mr-1.5 text-brand-500"></i> Draft saved
+                </div>
+                
+                <button id="theme-toggle" class="w-8 h-8 relative flex items-center justify-center border border-gray-200/80 dark:border-dark-border rounded hover:bg-surface-bg dark:hover:bg-dark-hover text-ink-base dark:text-gray-400 btn-press overflow-hidden shadow-dense bg-surface-card dark:bg-dark-card" aria-label="Toggle Dark Mode">
+                    <div class="relative w-full h-full flex items-center justify-center">
+                        <i class="ph-fill ph-sun text-[16px] text-amber-500 absolute transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] scale-100 rotate-0 dark:scale-0 dark:rotate-90"></i>
+                        <i class="ph-fill ph-moon text-[16px] text-brand-100 absolute transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] scale-0 -rotate-90 dark:scale-100 dark:rotate-0"></i>
+                    </div>
+                </button>
+                <div class="h-4 w-px bg-gray-200 dark:bg-dark-border mx-1"></div>
+                <button class="text-[12px] font-semibold text-ink-muted hover:text-ink-dark dark:hover:text-gray-200 transition-colors btn-press">Cancel</button>
+            </div>
+        </header>
+
+        <!-- Stepper Indicator -->
+        <div class="bg-surface-card dark:bg-dark-card border-b border-gray-200/80 dark:border-dark-border px-8 py-5 shrink-0 shadow-[0_4px_20px_-10px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_20px_-10px_rgba(0,0,0,0.4)] z-10 relative">
+            <div class="max-w-2xl mx-auto">
+                <div class="relative flex justify-between items-center">
+                    <!-- Background Line -->
+                    <div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-[3px] bg-gray-100 dark:bg-[#1A1F1B] rounded-full z-0"></div>
+                    <!-- Active Line Fill -->
+                    <div id="stepper-progress" class="absolute left-0 top-1/2 -translate-y-1/2 h-[3px] bg-brand-500 rounded-full z-0 stepper-line" style="width: 0%;"></div>
+
+                    <!-- Step 1 -->
+                    <div class="relative z-10 flex flex-col items-center">
+                        <div id="step-node-1" class="w-8 h-8 rounded-full bg-brand-500 text-white flex items-center justify-center font-bold text-[12px] border-[3px] border-surface-card dark:border-dark-card shadow-md transition-all duration-300">1</div>
+                        <span class="absolute top-10 text-[9px] font-bold tracking-wider text-brand-600 dark:text-brand-400 whitespace-nowrap uppercase">Category</span>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="relative z-10 flex flex-col items-center">
+                        <div id="step-node-2" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-[#1A1F1B] text-ink-muted dark:text-gray-500 flex items-center justify-center font-bold text-[12px] border-[3px] border-surface-card dark:border-dark-card shadow-sm transition-all duration-300">2</div>
+                        <span id="step-label-2" class="absolute top-10 text-[9px] font-bold tracking-wider text-ink-muted dark:text-gray-500 whitespace-nowrap uppercase transition-colors duration-300">Details</span>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="relative z-10 flex flex-col items-center">
+                        <div id="step-node-3" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-[#1A1F1B] text-ink-muted dark:text-gray-500 flex items-center justify-center font-bold text-[12px] border-[3px] border-surface-card dark:border-dark-card shadow-sm transition-all duration-300">3</div>
+                        <span id="step-label-3" class="absolute top-10 text-[9px] font-bold tracking-wider text-ink-muted dark:text-gray-500 whitespace-nowrap uppercase transition-colors duration-300">Media</span>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="relative z-10 flex flex-col items-center">
+                        <div id="step-node-4" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-[#1A1F1B] text-ink-muted dark:text-gray-500 flex items-center justify-center font-bold text-[12px] border-[3px] border-surface-card dark:border-dark-card shadow-sm transition-all duration-300">4</div>
+                        <span id="step-label-4" class="absolute top-10 text-[9px] font-bold tracking-wider text-ink-muted dark:text-gray-500 whitespace-nowrap uppercase transition-colors duration-300">Specifics</span>
+                    </div>
+                    <!-- Step 5 -->
+                    <div class="relative z-10 flex flex-col items-center">
+                        <div id="step-node-5" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-[#1A1F1B] text-ink-muted dark:text-gray-500 flex items-center justify-center font-bold text-[12px] border-[3px] border-surface-card dark:border-dark-card shadow-sm transition-all duration-300">5</div>
+                        <span id="step-label-5" class="absolute top-10 text-[9px] font-bold tracking-wider text-ink-muted dark:text-gray-500 whitespace-nowrap uppercase transition-colors duration-300">Pricing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wizard Scroll Area -->
+        <div class="flex-1 overflow-y-auto overflow-x-hidden relative">
+            <div class="max-w-2xl mx-auto py-10 px-6 pb-28">
+                
+                <!-- STEP 1: CATEGORY SELECTION -->
+                <div id="step-1" class="step-content active-forward">
+                    <div class="mb-8 text-center animate-pop-in">
+                        <h2 class="text-xl font-bold text-ink-dark dark:text-gray-100 tracking-tight">Select product category</h2>
+                        <p class="text-[13px] text-ink-muted dark:text-gray-400 mt-1.5">Choose a class to initialize specialized seller fields.</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Apparel -->
+                        <div class="category-card card-lift bg-surface-card dark:bg-dark-card border border-gray-200/80 dark:border-dark-border rounded p-5 relative overflow-hidden" onclick="selectCategory('apparel', this)">
+                            <div class="check-icon absolute top-3 right-3 w-5 h-5 bg-brand-500 rounded-full flex items-center justify-center shadow-sm">
+                                <i class="ph-bold ph-check text-white text-[10px]"></i>
+                            </div>
+                            <div class="w-10 h-10 rounded bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-3.5">
+                                <i class="ph ph-t-shirt text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-ink-dark dark:text-gray-200 text-[14px]">Apparel & Fashion</h3>
+                            <p class="text-[11px] text-ink-muted dark:text-gray-500 mt-1 leading-relaxed">Clothing, shoes, accessories. Includes size and color variants matrix.</p>
+                        </div>
+
+                        <!-- Electronics -->
+                        <div class="category-card card-lift bg-surface-card dark:bg-dark-card border border-gray-200/80 dark:border-dark-border rounded p-5 relative overflow-hidden" onclick="selectCategory('electronics', this)">
+                            <div class="check-icon absolute top-3 right-3 w-5 h-5 bg-brand-500 rounded-full flex items-center justify-center shadow-sm">
+                                <i class="ph-bold ph-check text-white text-[10px]"></i>
+                            </div>
+                            <div class="w-10 h-10 rounded bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-3.5">
+                                <i class="ph ph-device-mobile text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-ink-dark dark:text-gray-200 text-[14px]">Electronics & Gadgets</h3>
+                            <p class="text-[11px] text-ink-muted dark:text-gray-500 mt-1 leading-relaxed">Devices, components. Includes technical specification key-values.</p>
+                        </div>
+
+                        <!-- Digital -->
+                        <div class="category-card card-lift bg-surface-card dark:bg-dark-card border border-gray-200/80 dark:border-dark-border rounded p-5 relative overflow-hidden" onclick="selectCategory('digital', this)">
+                            <div class="check-icon absolute top-3 right-3 w-5 h-5 bg-brand-500 rounded-full flex items-center justify-center shadow-sm">
+                                <i class="ph-bold ph-check text-white text-[10px]"></i>
+                            </div>
+                            <div class="w-10 h-10 rounded bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-3.5">
+                                <i class="ph ph-file-code text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-ink-dark dark:text-gray-200 text-[14px]">Digital Goods</h3>
+                            <p class="text-[11px] text-ink-muted dark:text-gray-500 mt-1 leading-relaxed">Software, ebooks, art. Includes secure file download limits.</p>
+                        </div>
+
+                        <!-- Home -->
+                        <div class="category-card card-lift bg-surface-card dark:bg-dark-card border border-gray-200/80 dark:border-dark-border rounded p-5 relative overflow-hidden" onclick="selectCategory('home', this)">
+                            <div class="check-icon absolute top-3 right-3 w-5 h-5 bg-brand-500 rounded-full flex items-center justify-center shadow-sm">
+                                <i class="ph-bold ph-check text-white text-[10px]"></i>
+                            </div>
+                            <div class="w-10 h-10 rounded bg-orange-50 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center mb-3.5">
+                                <i class="ph ph-armchair text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-ink-dark dark:text-gray-200 text-[14px]">Home & Furniture</h3>
+                            <p class="text-[11px] text-ink-muted dark:text-gray-500 mt-1 leading-relaxed">Decor, large items. Supports dimensions and weight specs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: BASIC DETAILS -->
+                <div id="step-2" class="step-content">
+                    <div class="mb-6 animate-pop-in">
+                        <h2 class="text-xl font-bold text-ink-dark dark:text-gray-100 tracking-tight">Basic Details</h2>
+                        <p class="text-[13px] text-ink-muted dark:text-gray-400 mt-1.5">Provide the core parameters for catalog indexing.</p>
+                    </div>
+
+                    <div class="space-y-5 bg-surface-card dark:bg-dark-card p-6 rounded border border-gray-200/80 dark:border-dark-border shadow-dense">
+                        
+                        <div>
+                            <label class="block text-[12px] font-semibold text-ink-dark dark:text-gray-200 mb-1.5">Product Title <span class="text-red-500">*</span></label>
+                            <input type="text" id="input-title" placeholder="e.g. Minimalist Cotton T-Shirt" class="premium-input w-full px-3.5 py-2.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[13px] text-ink-dark dark:text-gray-100 placeholder:text-ink-muted dark:placeholder:text-gray-600 transition-all font-medium">
+                            
+                            <!-- Validation Error -->
+                            <p id="error-title" class="hidden text-red-500 text-[11px] font-semibold mt-2 flex items-center"><i class="ph-fill ph-warning-circle mr-1 text-sm"></i> Product title is required to continue.</p>
+                            
+                            <!-- Live URL Preview -->
+                            <p class="text-[11px] text-ink-muted dark:text-gray-500 mt-2 flex items-center">
+                                <i class="ph ph-link mr-1"></i> Public link: <span class="ml-1 text-brand-600 dark:text-brand-400">myseller.com/p/<span id="url-slug" class="font-medium text-ink-dark dark:text-gray-300">...</span></span>
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label class="block text-[12px] font-semibold text-ink-dark dark:text-gray-200">Description</label>
+                                
+                                <!-- Twitter-Style Circular Word Counter -->
+                                <div class="flex items-center space-x-2">
+                                    <div class="relative w-5 h-5">
+                                        <svg class="w-full h-full transform -rotate-90">
+                                            <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2" fill="transparent" class="text-gray-100 dark:text-gray-800" />
+                                            <circle id="char-progress" cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2" fill="transparent" stroke-dasharray="50" stroke-dashoffset="50" class="text-brand-500 transition-all" />
+                                        </svg>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-ink-muted dark:text-gray-500"><span id="char-count">0</span> / 1000</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Rich Text Editor -->
+                            <div class="border border-gray-200/80 dark:border-dark-border rounded overflow-hidden flex flex-col focus-within:border-brand-500 focus-within:shadow-[0_0_0_3px_rgba(122,140,116,0.15)] transition-all">
+                                <div class="bg-[#FAFAFA] dark:bg-[#161917] border-b border-gray-200/80 dark:border-dark-border px-3 py-2 flex space-x-1 shrink-0">
+                                    <button type="button" onclick="formatText('bold')" class="p-1.5 hover:bg-gray-200/80 dark:hover:bg-dark-hover rounded text-ink-muted dark:text-gray-400 hover:text-ink-dark dark:hover:text-gray-200 transition-colors" title="Bold"><i class="ph-bold ph-text-b"></i></button>
+                                    <button type="button" onclick="formatText('italic')" class="p-1.5 hover:bg-gray-200/80 dark:hover:bg-dark-hover rounded text-ink-muted dark:text-gray-400 hover:text-ink-dark dark:hover:text-gray-200 transition-colors" title="Italic"><i class="ph-bold ph-text-italic"></i></button>
+                                    <div class="w-px h-4 bg-gray-300 dark:bg-gray-700 mx-1.5 self-center"></div>
+                                    <button type="button" onclick="formatText('bullet')" class="p-1.5 hover:bg-gray-200/80 dark:hover:bg-dark-hover rounded text-ink-muted dark:text-gray-400 hover:text-ink-dark dark:hover:text-gray-200 transition-colors" title="Bullet List"><i class="ph-bold ph-list-bullets"></i></button>
+                                    <button type="button" onclick="formatText('link')" class="p-1.5 hover:bg-gray-200/80 dark:hover:bg-dark-hover rounded text-ink-muted dark:text-gray-400 hover:text-ink-dark dark:hover:text-gray-200 transition-colors" title="Link"><i class="ph-bold ph-link"></i></button>
+                                </div>
+                                <textarea id="input-desc" rows="4" placeholder="Describe your product specs and benefits..." class="w-full px-3.5 py-3 bg-surface-card dark:bg-dark-card text-[13px] text-ink-dark dark:text-gray-100 placeholder:text-ink-muted dark:placeholder:text-gray-600 resize-none outline-none font-medium"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[12px] font-semibold text-ink-dark dark:text-gray-200 mb-1.5">Brand</label>
+                                <input type="text" id="input-brand" placeholder="e.g. MyBrand" class="premium-input w-full px-3 py-2 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[13px] text-ink-dark dark:text-gray-100 placeholder:text-ink-muted dark:placeholder:text-gray-600 transition-all font-medium">
+                            </div>
+                            <div>
+                                <label class="block text-[12px] font-semibold text-ink-dark dark:text-gray-200 mb-1.5">Tags</label>
+                                <div id="tags-container" class="premium-input w-full px-2.5 py-1.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded flex items-center flex-wrap gap-1.5 transition-all focus-within:border-brand-500 focus-within:shadow-[0_0_0_3px_rgba(122,140,116,0.15)] min-h-[38px]">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-sm text-[11px] font-semibold bg-brand-50 dark:bg-brand-500/10 text-brand-900 dark:text-brand-300 border border-brand-200 dark:border-brand-500/20">
+                                        Summer <i class="ph ph-x ml-1 cursor-pointer hover:text-red-500" onclick="removeTag(this)"></i>
+                                    </span>
+                                    <input type="text" id="input-tag" placeholder="Add tag..." onkeydown="handleTagKeyDown(event)" class="bg-transparent text-[12px] text-ink-dark dark:text-gray-100 placeholder:text-ink-muted dark:placeholder:text-gray-600 outline-none w-20 flex-1 ml-1 font-medium">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: PRODUCT MEDIA -->
+                <div id="step-3" class="step-content">
+                    <div class="mb-6 animate-pop-in">
+                        <h2 class="text-xl font-bold text-ink-dark dark:text-gray-100 tracking-tight">Product Media</h2>
+                        <p class="text-[13px] text-ink-muted dark:text-gray-400 mt-1.5">Upload photos representing the items.</p>
+                    </div>
+
+                    <div class="bg-surface-card dark:bg-dark-card p-6 rounded border border-gray-200/80 dark:border-dark-border shadow-dense">
+                        <!-- Drag-and-Drop Zone -->
+                        <div id="drop-zone" class="drop-zone border-2 border-dashed border-gray-300 dark:border-gray-800 rounded-lg p-10 flex flex-col items-center justify-center bg-gray-50/50 dark:bg-[#141715] hover:bg-gray-50 dark:hover:bg-[#191E1A] cursor-pointer group transition-all relative overflow-hidden" onclick="triggerFileInput()">
+                            <input type="file" id="media-file-input" class="hidden" multiple accept="image/*" onchange="handleFileSelect(event)">
+                            <div class="w-12 h-12 rounded-full bg-white dark:bg-dark-card shadow-dense flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300 border border-gray-100 dark:border-dark-border">
+                                <i class="ph ph-upload-simple text-xl text-ink-muted dark:text-gray-400 group-hover:text-brand-500 transition-colors"></i>
+                            </div>
+                            <p class="text-[13px] font-bold text-ink-dark dark:text-gray-200 text-center"><span class="text-brand-600 dark:text-brand-400 hover:underline">Click to upload</span> or drag and drop</p>
+                            <p class="text-[11px] text-ink-muted dark:text-gray-500 mt-1.5">PNG, JPG, or WEBP (Max 5MB each)</p>
+                        </div>
+
+                        <!-- Media Preview List -->
+                        <div class="mt-6">
+                            <h4 class="text-[11px] font-bold text-ink-muted dark:text-gray-500 uppercase tracking-wider mb-3">Uploaded Media</h4>
+                            <div id="media-previews-grid" class="grid grid-cols-4 gap-3">
+                                <!-- Pre-loaded items -->
+                                <div class="aspect-square rounded border border-gray-200 dark:border-dark-border relative group overflow-hidden bg-gray-100 dark:bg-dark-bg" data-preview-index="0">
+                                    <div class="absolute top-1.5 left-1.5 bg-brand-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-xs z-10">MAIN</div>
+                                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&h=200&fit=crop&q=80" alt="Watch preview" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-2 backdrop-blur-sm">
+                                        <button type="button" class="w-7 h-7 rounded-full bg-white/20 text-white flex items-center justify-center hover:bg-white/40"><i class="ph ph-eye"></i></button>
+                                        <button type="button" onclick="removePreviewCard(this)" class="w-7 h-7 rounded-full bg-red-500/80 text-white flex items-center justify-center hover:bg-red-500"><i class="ph ph-trash"></i></button>
+                                    </div>
+                                </div>
+                                <div class="aspect-square rounded border border-gray-200 dark:border-dark-border relative group overflow-hidden bg-gray-100 dark:bg-dark-bg" data-preview-index="1">
+                                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&h=200&fit=crop&q=80" alt="Shoe preview" class="w-full h-full object-cover">
+                                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-2 backdrop-blur-sm">
+                                        <button type="button" onclick="setMainMedia(this)" class="w-7 h-7 rounded-full bg-white/20 text-white flex items-center justify-center hover:bg-white/40" title="Set Main"><i class="ph ph-check"></i></button>
+                                        <button type="button" onclick="removePreviewCard(this)" class="w-7 h-7 rounded-full bg-red-500/80 text-white flex items-center justify-center hover:bg-red-500"><i class="ph ph-trash"></i></button>
+                                    </div>
+                                </div>
+                                <!-- Upload Skeleton -->
+                                <div class="aspect-square rounded border border-dashed border-gray-300 dark:border-gray-800 flex flex-col items-center justify-center bg-[#FAFAFA] dark:bg-[#141715] cursor-pointer hover:bg-gray-100 dark:hover:bg-dark-hover" onclick="triggerFileInput()">
+                                    <i class="ph ph-plus text-gray-400 dark:text-gray-600 text-lg"></i>
+                                    <span class="text-[9px] text-ink-muted dark:text-gray-500 mt-1 font-bold">ADD</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: PRODUCT SPECIFICS (DYNAMIC) -->
+                <div id="step-4" class="step-content">
+                    <div class="mb-6 animate-pop-in flex items-center justify-between">
+                        <div>
+                            <h2 id="step-4-title" class="text-xl font-bold text-ink-dark dark:text-gray-100 tracking-tight">Product Specifics</h2>
+                            <p id="step-4-desc" class="text-[13px] text-ink-muted dark:text-gray-400 mt-1.5">Configure properties specific to the catalog choice.</p>
+                        </div>
+                        <div id="step-4-badge" class="bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 text-[10px] font-mono px-2 py-1 rounded border border-brand-200 dark:border-brand-500/20 font-bold uppercase">
+                            Apparel
+                        </div>
+                    </div>
+
+                    <!-- DYNAMIC OPTION: Apparel & Fashion (Variants Matrix Builder) -->
+                    <div id="cond-apparel" class="hidden bg-surface-card dark:bg-dark-card p-6 rounded border border-gray-200/80 dark:border-dark-border shadow-dense">
+                        <div class="flex items-center justify-between mb-4">
+                            <label class="text-[12px] font-bold text-ink-dark dark:text-gray-200">Configure Options (e.g., Size, Color)</label>
+                            <button type="button" onclick="addNewVariantRow()" class="text-[11px] font-semibold text-brand-600 dark:text-brand-400 hover:underline flex items-center"><i class="ph ph-plus mr-1"></i> Add Attribute</button>
+                        </div>
+                        
+                        <!-- Dynamic Variant Rows -->
+                        <div id="variants-builder-rows" class="space-y-3 mb-6">
+                            <div class="flex items-start space-x-3 variant-row" data-attr-name="Size">
+                                <div class="w-1/4">
+                                    <input type="text" value="Size" class="premium-input w-full px-3 py-1.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[12px] text-ink-dark dark:text-gray-100 font-semibold" oninput="regenerateVariantMatrix()">
+                                </div>
+                                <div class="flex-1">
+                                    <div class="premium-input w-full px-2.5 py-1.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded flex items-center flex-wrap gap-1.5">
+                                        <span class="inline-flex items-center px-1.5 py-0.5 rounded-xs text-[11px] font-semibold bg-gray-200 dark:bg-[#222823] text-ink-dark dark:text-gray-200">S <i class="ph ph-x ml-1 cursor-pointer hover:text-red-500" onclick="removeVariantOptionValue(this)"></i></span>
+                                        <span class="inline-flex items-center px-1.5 py-0.5 rounded-xs text-[11px] font-semibold bg-gray-200 dark:bg-[#222823] text-ink-dark dark:text-gray-200">M <i class="ph ph-x ml-1 cursor-pointer hover:text-red-500" onclick="removeVariantOptionValue(this)"></i></span>
+                                        <input type="text" placeholder="Press enter..." onkeydown="handleVariantInputKeyDown(event, this)" class="bg-transparent text-[12px] outline-none flex-1 ml-1 min-w-[80px] font-medium">
+                                    </div>
+                                </div>
+                                <button type="button" onclick="removeVariantRow(this)" class="p-1.5 text-ink-muted hover:text-red-500 transition-colors mt-1"><i class="ph ph-trash"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Generated Matrix Section -->
+                        <div>
+                            <h4 class="text-[11px] font-bold text-ink-muted dark:text-gray-500 uppercase tracking-wider mb-2.5">Generated Variations</h4>
+                            <div class="border border-gray-200/80 dark:border-dark-border rounded overflow-hidden">
+                                <table class="w-full text-left text-[12px]">
+                                    <thead class="bg-[#FAFAFA] dark:bg-[#161917] border-b border-gray-200/80 dark:border-dark-border text-[11px] font-bold text-ink-muted dark:text-gray-500">
+                                        <tr>
+                                            <th class="p-3">Variation</th>
+                                            <th class="p-3">SKU</th>
+                                            <th class="p-3 text-right">Price Offset</th>
+                                            <th class="p-3 text-right">Stock</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="variants-matrix-tbody" class="divide-y divide-gray-100 dark:divide-dark-border bg-white dark:bg-dark-card">
+                                        <!-- Computed in JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DYNAMIC OPTION: Electronics (Specs & Guarantee) -->
+                    <div id="cond-electronics" class="hidden space-y-5">
+                        <div class="bg-surface-card dark:bg-dark-card p-6 rounded border border-gray-200/80 dark:border-dark-border shadow-dense">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-[12px] font-bold text-ink-dark dark:text-gray-200">Device Specifications</h3>
+                                <button type="button" onclick="addTechnicalSpecRow()" class="text-[11px] font-semibold text-brand-600 dark:text-brand-400 hover:underline"><i class="ph ph-plus"></i> Add Spec</button>
+                            </div>
+                            <div id="tech-specs-container" class="space-y-3">
+                                <div class="flex items-center space-x-2 spec-row">
+                                    <input type="text" placeholder="e.g. CPU" class="premium-input w-1/3 px-3 py-1.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[12px] font-semibold">
+                                    <input type="text" placeholder="e.g. Octa-core 3.2GHz" class="premium-input flex-1 px-3 py-1.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[12px] font-medium">
+                                    <button type="button" onclick="removeSpecRow(this)" class="p-1.5 text-ink-muted hover:text-red-500"><i class="ph ph-trash"></i></button>
+                                </div>
+                                <div class="flex items-center space-x-2 spec-row">
+                                    <input type="text" placeholder="e.g. Battery" class="premium-input w-1/3 px-3 py-1.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[12px] font-semibold">
+                                    <input type="text" placeholder="e.g. 5000 mAh" class="premium-input flex-1 px-3 py-1.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[12px] font-medium">
+                                    <button type="button" onclick="removeSpecRow(this)" class="p-1.5 text-ink-muted hover:text-red-500"><i class="ph ph-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-surface-card dark:bg-dark-card p-4 rounded border border-gray-200/80 dark:border-dark-border shadow-dense flex items-center justify-between">
+                            <div>
+                                <h3 class="text-[12px] font-bold text-ink-dark dark:text-gray-200">Include 1-year product warranty</h3>
+                                <p class="text-[11px] text-ink-muted dark:text-gray-500 mt-0.5">Appends global seller assurance guidelines to orders.</p>
+                            </div>
+                            <label class="flex items-center cursor-pointer relative">
+                                <input type="checkbox" class="sr-only toggle-checkbox" checked>
+                                <div class="toggle-label w-8 h-4 bg-gray-200 dark:bg-gray-800 rounded-full border border-transparent after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 shadow-inner"></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- DYNAMIC OPTION: Digital (Secure Zip Assets) -->
+                    <div id="cond-digital" class="hidden space-y-5">
+                        <div class="bg-surface-card dark:bg-dark-card p-6 rounded border border-gray-200/80 dark:border-dark-border shadow-dense">
+                            <h3 class="text-[12px] font-bold text-ink-dark dark:text-gray-200 mb-3.5">Digital Archive Download <span class="text-red-500">*</span></h3>
+                            <div class="border border-gray-200/80 dark:border-dark-border rounded p-4 flex items-center bg-[#FAFAFA] dark:bg-[#161917]">
+                                <div class="w-10 h-10 rounded bg-purple-100 dark:bg-purple-500/20 text-purple-600 flex items-center justify-center mr-4 shrink-0 shadow-sm border border-purple-200/50">
+                                    <i class="ph-fill ph-file-zip text-xl"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <div class="text-[12px] font-bold text-ink-dark dark:text-gray-200">software_v2.4_release.zip</div>
+                                    <div class="text-[10px] text-ink-muted dark:text-gray-500 mt-0.5">24.8 MB &bull; Uploaded just now</div>
+                                </div>
+                                <button type="button" class="text-[11px] font-bold text-ink-base dark:text-gray-300 px-3 py-1.5 border border-gray-200 dark:border-dark-border rounded bg-white dark:bg-dark-card shadow-dense hover:bg-gray-50 dark:hover:bg-dark-hover transition-colors">Replace</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-surface-card dark:bg-dark-card p-4 rounded border border-gray-200/80 dark:border-dark-border shadow-dense flex items-center justify-between">
+                            <div>
+                                <h3 class="text-[12px] font-bold text-ink-dark dark:text-gray-200">Limit downloads per user</h3>
+                                <p class="text-[11px] text-ink-muted dark:text-gray-500 mt-0.5">Deactivate link parameters after download count is reached.</p>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <input type="number" placeholder="5" value="5" class="premium-input w-16 px-2.5 py-1.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[12px] text-center font-semibold">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 5: PRICING & INVENTORY -->
+                <div id="step-5" class="step-content">
+                    <div class="mb-6 animate-pop-in">
+                        <h2 class="text-xl font-bold text-ink-dark dark:text-gray-100 tracking-tight">Pricing & Inventory</h2>
+                        <p class="text-[13px] text-ink-muted dark:text-gray-400 mt-1.5">Specify sales values and initial warehouse stock units.</p>
+                    </div>
+
+                    <div class="space-y-5">
+                        <!-- Pricing Card -->
+                        <div class="bg-surface-card dark:bg-dark-card p-6 rounded border border-gray-200/80 dark:border-dark-border shadow-dense">
+                            <h3 class="text-[12px] font-bold text-ink-dark dark:text-gray-200 mb-4 border-b border-gray-100 dark:border-dark-border pb-2">Sales Price</h3>
+                            <div class="grid grid-cols-3 gap-6">
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-ink-muted dark:text-gray-400 mb-1.5">Price <span class="text-red-500">*</span></label>
+                                    <div class="relative">
+                                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted dark:text-gray-500 text-[13px] font-mono">$</span>
+                                        <input type="number" id="input-price" placeholder="49.00" value="49.00" class="premium-input w-full pl-7 pr-3.5 py-2.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[14px] text-ink-dark dark:text-gray-100 font-mono font-medium">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-ink-muted dark:text-gray-400 mb-1.5">Compare price</label>
+                                    <div class="relative">
+                                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted dark:text-gray-500 text-[13px] font-mono">$</span>
+                                        <input type="number" placeholder="69.00" value="69.00" class="premium-input w-full pl-7 pr-3.5 py-2.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[14px] text-ink-muted dark:text-gray-500 font-mono line-through decoration-gray-400 font-medium">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="text-[11px] font-semibold text-ink-muted dark:text-gray-400 mb-1.5 flex items-center has-tooltip">
+                                        Cost per item <i class="ph-fill ph-info-mini ml-1 text-sm text-brand-500"></i>
+                                        <div class="tooltip bg-ink-dark dark:bg-gray-100 text-white dark:text-ink-dark text-[10px] p-2 rounded w-44 shadow-dense">Confidential field. Used exclusively for gross margin ledger computations.</div>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted dark:text-gray-500 text-[13px] font-mono">$</span>
+                                        <input type="number" id="input-cost" placeholder="18.00" value="18.00" class="premium-input w-full pl-7 pr-3.5 py-2.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[14px] text-ink-dark dark:text-gray-100 font-mono font-medium">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Margin Visualizer -->
+                            <div class="mt-5 pt-4 border-t border-gray-100 dark:border-dark-border flex items-center justify-between">
+                                <div class="text-[12px] text-ink-muted dark:text-gray-500">Estimated profit stats</div>
+                                <div class="flex items-center space-x-5">
+                                    <div class="flex flex-col text-right">
+                                        <span class="text-[9px] font-bold uppercase tracking-wider text-ink-muted dark:text-gray-500 mb-0.5">Gross Margin</span>
+                                        <span id="calc-margin" class="font-mono font-semibold text-brand-600 dark:text-brand-400">63.3%</span>
+                                    </div>
+                                    <div class="w-px h-6 bg-gray-200 dark:bg-dark-border"></div>
+                                    <div class="flex flex-col text-right">
+                                        <span class="text-[9px] font-bold uppercase tracking-wider text-ink-muted dark:text-gray-500 mb-0.5">Net Profit</span>
+                                        <span id="calc-profit" class="font-mono font-semibold text-brand-600 dark:text-brand-400">$31.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inventory Card -->
+                        <div id="inventory-card" class="bg-surface-card dark:bg-dark-card p-6 rounded border border-gray-200/80 dark:border-dark-border shadow-dense">
+                            <h3 class="text-[12px] font-bold text-ink-dark dark:text-gray-200 mb-4 border-b border-gray-100 dark:border-dark-border pb-2">Inventory Stock</h3>
+                            
+                            <div class="grid grid-cols-2 gap-6 mb-5">
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-ink-muted dark:text-gray-400 mb-1.5">SKU (Stock Keeping Unit)</label>
+                                    <div class="relative flex items-center">
+                                        <input type="text" id="input-sku" placeholder="TSHIRT-WHT-M" class="premium-input w-full px-3.5 py-2.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[12px] text-ink-dark dark:text-gray-100 font-mono uppercase font-semibold">
+                                        <button type="button" onclick="generateRandomSKU()" class="absolute right-2 text-[10px] bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border px-2 py-1 rounded shadow-dense hover:bg-gray-50 dark:hover:bg-dark-hover font-bold text-brand-600 dark:text-brand-400">Auto SKU</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="text-[11px] font-semibold text-ink-muted dark:text-gray-400 mb-1.5 flex items-center has-tooltip">
+                                        Barcode (GTIN, UPC, EAN) <i class="ph-fill ph-info-mini ml-1 text-sm text-brand-500"></i>
+                                        <div class="tooltip bg-ink-dark dark:bg-gray-100 text-white dark:text-ink-dark text-[10px] p-2 rounded w-44 shadow-dense">Needed if synchronizing listings across marketing channels.</div>
+                                    </label>
+                                    <input type="text" id="input-barcode" placeholder="e.g. 190241029412" class="premium-input w-full px-3.5 py-2.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[12px] text-ink-dark dark:text-gray-100 font-mono font-semibold">
+                                </div>
+                            </div>
+
+                            <div class="flex items-center space-x-6">
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-ink-muted dark:text-gray-400 mb-1.5">Warehouse Quantity</label>
+                                    <input type="number" id="input-qty" value="120" class="premium-input w-32 px-3 py-2.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[13px] text-ink-dark dark:text-gray-100 font-mono text-center font-bold">
+                                </div>
+
+                                <div class="flex-1 pt-5">
+                                    <label class="flex items-center space-x-3 cursor-pointer">
+                                        <input type="checkbox" class="sr-only toggle-checkbox" checked>
+                                        <div class="toggle-label w-8 h-4 bg-gray-200 dark:bg-gray-800 rounded-full border border-transparent after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 shadow-inner"></div>
+                                        <span class="text-[12px] font-semibold text-ink-dark dark:text-gray-200">Alert on low stock (threshold: 10 units)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Sticky Footer Nav -->
+        <div class="absolute bottom-0 w-full bg-surface-card dark:bg-dark-card border-t border-gray-200/80 dark:border-dark-border p-4 flex items-center justify-between z-20 shadow-[0_-4px_16px_rgba(0,0,0,0.015)] dark:shadow-[0_-4px_16px_rgba(0,0,0,0.3)]">
+            <div class="max-w-2xl mx-auto w-full flex items-center justify-between">
+                <button id="btn-back" onclick="navigateStep(-1)" class="hidden px-4.5 py-2 border border-gray-200 dark:border-dark-border rounded text-[12px] font-bold text-ink-base dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-dark-hover shadow-dense transition-all btn-press">
+                    Back
+                </button>
+                <div id="back-spacer" class="w-10"></div>
+                
+                <button id="btn-next" onclick="navigateStep(1)" disabled class="px-5 py-2 bg-brand-500 text-white rounded text-[12px] font-bold hover:bg-brand-600 shadow-dense transition-all btn-press flex items-center gap-1.5">
+                    <span id="btn-next-text">Next Step</span>
+                    <i id="btn-next-icon" class="ph ph-arrow-right"></i>
+                    <i id="btn-next-spinner" class="ph ph-spinner-gap animate-spin hidden"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Publishing Progress & Barcode Generation Overlay -->
+    <div id="publish-overlay" class="overlay fixed inset-0 bg-white/70 dark:bg-[#0B0D0C]/75 z-50 flex items-center justify-center flex-col">
+        <div id="overlay-content" class="bg-white dark:bg-dark-card p-8 rounded-lg shadow-dense-dark border border-gray-100 dark:border-dark-border flex flex-col items-center transform scale-95 transition-transform duration-300 max-w-sm w-full mx-4">
+            
+            <!-- Dynamic Deploy States -->
+            <div id="deploy-states" class="w-full flex flex-col gap-3.5 mb-6 text-left">
+                <div class="flex items-center justify-between text-[12px]" id="state-0">
+                    <span class="text-ink-base dark:text-gray-300 flex items-center gap-2"><i class="ph ph-circle text-brand-500"></i> Validating details...</span>
+                    <i class="ph ph-spinner-gap animate-spin text-brand-500 text-sm hidden"></i>
+                </div>
+                <div class="flex items-center justify-between text-[12px]" id="state-1">
+                    <span class="text-ink-muted dark:text-gray-500 flex items-center gap-2"><i class="ph ph-circle text-gray-300 dark:text-gray-700"></i> Compiling variations matrix...</span>
+                    <i class="ph ph-spinner-gap animate-spin text-brand-500 text-sm hidden"></i>
+                </div>
+                <div class="flex items-center justify-between text-[12px]" id="state-2">
+                    <span class="text-ink-muted dark:text-gray-500 flex items-center gap-2"><i class="ph ph-circle text-gray-300 dark:text-gray-700"></i> Generating barcodes & SKUs...</span>
+                    <i class="ph ph-spinner-gap animate-spin text-brand-500 text-sm hidden"></i>
+                </div>
+                <div class="flex items-center justify-between text-[12px]" id="state-3">
+                    <span class="text-ink-muted dark:text-gray-500 flex items-center gap-2"><i class="ph ph-circle text-gray-300 dark:text-gray-700"></i> Updating catalog index database...</span>
+                    <i class="ph ph-spinner-gap animate-spin text-brand-500 text-sm hidden"></i>
+                </div>
+            </div>
+
+            <!-- Barcode Rendering Preview -->
+            <div id="barcode-holder" class="hidden flex-col items-center bg-[#FAFAFA] dark:bg-[#161917] p-4 border border-gray-200 dark:border-dark-border rounded w-full mb-5 text-center">
+                <span class="text-[10px] text-ink-muted dark:text-gray-500 uppercase tracking-widest font-bold mb-2">Registered GTIN Barcode</span>
+                <svg id="barcode-svg" class="h-12 w-full text-black dark:text-white" fill="currentColor" viewBox="0 0 100 30">
+                    <rect x="5" y="2" width="2" height="26" />
+                    <rect x="9" y="2" width="1" height="26" />
+                    <rect x="12" y="2" width="3" height="26" />
+                    <rect x="17" y="2" width="1" height="26" />
+                    <rect x="20" y="2" width="2" height="26" />
+                    <rect x="24" y="2" width="4" height="26" />
+                    <rect x="30" y="2" width="1" height="26" />
+                    <rect x="33" y="2" width="2" height="26" />
+                    <rect x="37" y="2" width="3" height="26" />
+                    <rect x="42" y="2" width="1" height="26" />
+                    <rect x="45" y="2" width="4" height="26" />
+                    <rect x="51" y="2" width="2" height="26" />
+                    <rect x="55" y="2" width="1" height="26" />
+                    <rect x="58" y="2" width="3" height="26" />
+                    <rect x="63" y="2" width="1" height="26" />
+                    <rect x="66" y="2" width="2" height="26" />
+                    <rect x="70" y="2" width="4" height="26" />
+                    <rect x="76" y="2" width="1" height="26" />
+                    <rect x="79" y="2" width="2" height="26" />
+                    <rect x="83" y="2" width="3" height="26" />
+                    <rect x="88" y="2" width="1" height="26" />
+                    <rect x="91" y="2" width="4" height="26" />
+                </svg>
+                <span id="barcode-number" class="text-[11px] font-mono tracking-[0.2em] text-ink-dark dark:text-gray-300 mt-2 font-medium">941249024102</span>
+            </div>
+
+            <!-- Confirmation Action -->
+            <div id="overlay-action" class="hidden w-full flex flex-col gap-2">
+                <button type="button" onclick="closePublishOverlay()" class="w-full py-2 bg-brand-500 text-white rounded text-[12px] font-bold hover:bg-brand-600 shadow-dense transition-all btn-press">
+                    Return to Catalog
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 5;
+        let selectedCategory = null;
+
+        // Form fields references
+        const btnBack = document.getElementById('btn-back');
+        const btnNext = document.getElementById('btn-next');
+        const btnNextText = document.getElementById('btn-next-text');
+        const btnNextIcon = document.getElementById('btn-next-icon');
+        const btnNextSpinner = document.getElementById('btn-next-spinner');
+        const backSpacer = document.getElementById('back-spacer');
+        const stepperProgress = document.getElementById('stepper-progress');
+
+        // Dynamic categories selector
+        function selectCategory(category, element) {
+            document.querySelectorAll('.category-card').forEach(card => card.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            selectedCategory = category;
+            btnNext.disabled = false;
+            
+            const step4Title = document.getElementById('step-4-title');
+            const step4Desc = document.getElementById('step-4-desc');
+            const step4Badge = document.getElementById('step-4-badge');
+            
+            const condApparel = document.getElementById('cond-apparel');
+            const condElectronics = document.getElementById('cond-electronics');
+            const condDigital = document.getElementById('cond-digital');
+            
+            condApparel.classList.add('hidden');
+            condElectronics.classList.add('hidden');
+            condDigital.classList.add('hidden');
+
+            if(category === 'apparel' || category === 'home') {
+                step4Title.innerText = 'Variants & Options';
+                step4Desc.innerText = 'Configure attribute values (sizes, colors, etc.)';
+                step4Badge.innerText = category.toUpperCase();
+                condApparel.classList.remove('hidden');
+                regenerateVariantMatrix();
+            } else if (category === 'electronics') {
+                step4Title.innerText = 'Technical Specs';
+                step4Desc.innerText = 'Configure specifications key-values';
+                step4Badge.innerText = 'ELECTRONICS';
+                condElectronics.classList.remove('hidden');
+            } else if (category === 'digital') {
+                step4Title.innerText = 'Digital Assets';
+                step4Desc.innerText = 'Upload archive content and verify downloads';
+                step4Badge.innerText = 'DIGITAL';
+                condDigital.classList.remove('hidden');
+                document.getElementById('inventory-card').classList.add('hidden');
+            } else {
+                document.getElementById('inventory-card').classList.remove('hidden');
+            }
+        }
+
+        // Stepper flow controller
+        function navigateStep(direction) {
+            if (direction === 1 && currentStep === totalSteps) {
+                publishProduct();
+                return;
+            }
+
+            // Input Validation check
+            if (direction === 1 && currentStep === 2) {
+                const titleInput = document.getElementById('input-title');
+                const errorMsg = document.getElementById('error-title');
+                
+                if (titleInput.value.trim() === '') {
+                    titleInput.classList.add('error-border');
+                    errorMsg.classList.remove('hidden');
+                    
+                    titleInput.classList.remove('animate-shake');
+                    void titleInput.offsetWidth; 
+                    titleInput.classList.add('animate-shake');
+                    return;
+                } else {
+                    titleInput.classList.remove('error-border', 'animate-shake');
+                    errorMsg.classList.add('hidden');
+                }
+            }
+
+            const prevStep = currentStep;
+            currentStep += direction;
+            
+            if (currentStep < 1) currentStep = 1;
+            if (currentStep > totalSteps) currentStep = totalSteps;
+
+            updateUI(prevStep, direction);
+        }
+
+        function updateUI(prevStep, direction) {
+            for (let i = 1; i <= totalSteps; i++) {
+                const node = document.getElementById(`step-node-${i}`);
+                const label = document.getElementById(`step-label-${i}`);
+                if (i < currentStep) {
+                    node.className = 'w-8 h-8 rounded-full bg-brand-50 dark:bg-brand-500/20 text-brand-500 flex items-center justify-center font-bold text-[12px] border-[3px] border-brand-500 transition-all duration-300';
+                    node.innerHTML = '<i class="ph-bold ph-check text-xs"></i>';
+                    if (label) label.className = 'absolute top-10 text-[9px] font-bold tracking-wider text-brand-600 dark:text-brand-400 whitespace-nowrap uppercase';
+                } else if (i === currentStep) {
+                    node.className = 'w-8 h-8 rounded-full bg-brand-500 text-white flex items-center justify-center font-bold text-[12px] border-[3px] border-surface-card dark:border-dark-card shadow-md transition-all duration-300';
+                    node.innerHTML = i;
+                    if (label) label.className = 'absolute top-10 text-[9px] font-bold tracking-wider text-brand-600 dark:text-brand-400 whitespace-nowrap uppercase';
+                } else {
+                    node.className = 'w-8 h-8 rounded-full bg-gray-100 dark:bg-[#1A1F1B] text-ink-muted dark:text-gray-500 flex items-center justify-center font-bold text-[12px] border-[3px] border-surface-card dark:border-dark-card shadow-sm transition-all duration-300';
+                    node.innerHTML = i;
+                    if (label) label.className = 'absolute top-10 text-[9px] font-bold tracking-wider text-ink-muted dark:text-gray-500 whitespace-nowrap uppercase';
+                }
+            }
+
+            const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            stepperProgress.style.width = `${progress}%`;
+
+            if (currentStep === 1) {
+                btnBack.classList.add('hidden');
+                backSpacer.classList.remove('hidden');
+                btnNext.disabled = !selectedCategory;
+            } else {
+                btnBack.classList.remove('hidden');
+                backSpacer.classList.add('hidden');
+                btnNext.disabled = false;
+            }
+
+            if (currentStep === totalSteps) {
+                btnNextText.innerText = 'Publish Product';
+                btnNextIcon.className = 'ph ph-check';
+            } else {
+                btnNextText.innerText = 'Next Step';
+                btnNextIcon.className = 'ph ph-arrow-right';
+            }
+
+            if (direction === 1) {
+                btnNextText.classList.add('opacity-0');
+                btnNextIcon.classList.add('hidden');
+                btnNextSpinner.classList.remove('hidden');
+                btnNext.disabled = true;
+                
+                setTimeout(() => {
+                    btnNextText.classList.remove('opacity-0');
+                    btnNextIcon.classList.remove('hidden');
+                    btnNextSpinner.classList.add('hidden');
+                    btnNext.disabled = false;
+                    switchContent(prevStep, direction);
+                }, 300);
+            } else {
+                switchContent(prevStep, direction);
+            }
+        }
+
+        function switchContent(prevStep, direction) {
+            const prevElement = document.getElementById(`step-${prevStep}`);
+            prevElement.classList.remove('active-forward', 'active-backward');
+            
+            const nextElement = document.getElementById(`step-${currentStep}`);
+            if (direction === 1) {
+                nextElement.classList.add('active-forward');
+            } else {
+                nextElement.classList.add('active-backward');
+            }
+        }
+
+        // Live URL Preview generator
+        const titleInput = document.getElementById('input-title');
+        const urlSlug = document.getElementById('url-slug');
+        titleInput.addEventListener('input', (e) => {
+            const val = e.target.value;
+            const slug = val.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+            urlSlug.innerText = slug || '...';
+            triggerAutosave();
+        });
+
+        // Twitter-style Circular Character Word Counter
+        const descInput = document.getElementById('input-desc');
+        const charCount = document.getElementById('char-count');
+        const charProgress = document.getElementById('char-progress');
+        descInput.addEventListener('input', (e) => {
+            const len = e.target.value.length;
+            charCount.innerText = len;
+            
+            // stroke-dasharray is 50. Calculate relative offset.
+            const max = 1000;
+            const percentage = Math.min(len / max, 1);
+            const offset = 50 - (percentage * 50);
+            charProgress.setAttribute('stroke-dashoffset', offset);
+            
+            if (len >= max) {
+                charProgress.classList.replace('text-brand-500', 'text-red-500');
+            } else {
+                charProgress.classList.replace('text-red-500', 'text-brand-500');
+            }
+            triggerAutosave();
+        });
+
+        // WYSIWYG helper
+        function formatText(style) {
+            const start = descInput.selectionStart;
+            const end = descInput.selectionEnd;
+            const text = descInput.value;
+            const selectedText = text.substring(start, end);
+
+            let formatted = '';
+            if (style === 'bold') formatted = `**${selectedText || 'bold text'}**`;
+            else if (style === 'italic') formatted = `*${selectedText || 'italic text'}*`;
+            else if (style === 'bullet') formatted = `\n- ${selectedText || 'list item'}`;
+            else if (style === 'link') formatted = `[${selectedText || 'link description'}](https://)`;
+
+            descInput.value = text.substring(0, start) + formatted + text.substring(end);
+            descInput.focus();
+            triggerAutosave();
+        }
+
+        // Tags Manager
+        function handleTagKeyDown(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const val = e.target.value.trim();
+                if (!val) return;
+                
+                const container = document.getElementById('tags-container');
+                const newTag = document.createElement('span');
+                newTag.className = 'inline-flex items-center px-2 py-0.5 rounded-sm text-[11px] font-semibold bg-brand-50 dark:bg-brand-500/10 text-brand-900 dark:text-brand-300 border border-brand-200 dark:border-brand-500/20 animate-pop-in';
+                newTag.innerHTML = `${val} <i class="ph ph-x ml-1 cursor-pointer hover:text-red-500" onclick="removeTag(this)"></i>`;
+                
+                container.insertBefore(newTag, e.target);
+                e.target.value = '';
+                triggerAutosave();
+            }
+        }
+        function removeTag(el) {
+            el.parentElement.remove();
+            triggerAutosave();
+        }
+
+        // File Selection Drag-n-Drop handlers
+        function triggerFileInput() {
+            document.getElementById('media-file-input').click();
+        }
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            if (files.length) renderFiles(files);
+        }
+        
+        const dropZone = document.getElementById('drop-zone');
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
+        dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length) renderFiles(files);
+        });
+
+        let nextPreviewIndex = 2;
+        function renderFiles(files) {
+            const grid = document.getElementById('media-previews-grid');
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const card = document.createElement('div');
+                    card.className = 'aspect-square rounded border border-gray-200 dark:border-dark-border relative group overflow-hidden bg-gray-100 dark:bg-dark-bg animate-pop-in';
+                    card.setAttribute('data-preview-index', nextPreviewIndex++);
+                    card.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-2 backdrop-blur-sm">
+                            <button type="button" onclick="setMainMedia(this)" class="w-7 h-7 rounded-full bg-white/20 text-white flex items-center justify-center hover:bg-white/40" title="Set Main"><i class="ph ph-check"></i></button>
+                            <button type="button" onclick="removePreviewCard(this)" class="w-7 h-7 rounded-full bg-red-500/80 text-white flex items-center justify-center hover:bg-red-500"><i class="ph ph-trash"></i></button>
+                        </div>
+                    `;
+                    grid.insertBefore(card, grid.lastElementChild);
+                };
+                reader.readAsDataURL(file);
+            });
+            triggerAutosave();
+        }
+
+        function removePreviewCard(btn) {
+            btn.closest('[data-preview-index]').remove();
+            triggerAutosave();
+        }
+        function setMainMedia(btn) {
+            const card = btn.closest('[data-preview-index]');
+            // Remove main label from others
+            document.querySelectorAll('[data-preview-index] .bg-brand-500').forEach(lbl => lbl.remove());
+            // Add label
+            const label = document.createElement('div');
+            label.className = 'absolute top-1.5 left-1.5 bg-brand-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-xs z-10';
+            label.innerText = 'MAIN';
+            card.appendChild(label);
+            triggerAutosave();
+        }
+
+        // Dynamic Variant Row builders
+        function addNewVariantRow() {
+            const container = document.getElementById('variants-builder-rows');
+            const row = document.createElement('div');
+            row.className = 'flex items-start space-x-3 variant-row animate-pop-in';
+            row.innerHTML = `
+                <div class="w-1/4">
+                    <input type="text" placeholder="Attribute..." class="premium-input w-full px-3 py-1.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[12px] text-ink-dark dark:text-gray-100 font-semibold" oninput="regenerateVariantMatrix()">
+                </div>
+                <div class="flex-1">
+                    <div class="premium-input w-full px-2.5 py-1.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded flex items-center flex-wrap gap-1.5">
+                        <input type="text" placeholder="Press enter..." onkeydown="handleVariantInputKeyDown(event, this)" class="bg-transparent text-[12px] outline-none flex-1 ml-1 min-w-[80px] font-medium">
+                    </div>
+                </div>
+                <button type="button" onclick="removeVariantRow(this)" class="p-1.5 text-ink-muted hover:text-red-500 transition-colors mt-1"><i class="ph ph-trash"></i></button>
+            `;
+            container.appendChild(row);
+        }
+
+        function removeVariantRow(btn) {
+            btn.closest('.variant-row').remove();
+            regenerateVariantMatrix();
+        }
+
+        function removeVariantOptionValue(el) {
+            const container = el.closest('.premium-input');
+            el.parentElement.remove();
+            regenerateVariantMatrix();
+        }
+
+        function handleVariantInputKeyDown(e, input) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const val = input.value.trim();
+                if (!val) return;
+
+                const wrapper = input.parentElement;
+                const token = document.createElement('span');
+                token.className = 'inline-flex items-center px-1.5 py-0.5 rounded-xs text-[11px] font-semibold bg-gray-200 dark:bg-[#222823] text-ink-dark dark:text-gray-200 animate-pop-in';
+                token.innerHTML = `${val} <i class="ph ph-x ml-1 cursor-pointer hover:text-red-500" onclick="removeVariantOptionValue(this)"></i>`;
+                
+                wrapper.insertBefore(token, input);
+                input.value = '';
+                regenerateVariantMatrix();
+            }
+        }
+
+        // Cartesian product builder for variant combos matrix
+        function regenerateVariantMatrix() {
+            const rows = document.querySelectorAll('.variant-row');
+            let attributes = [];
+            
+            rows.forEach(row => {
+                const nameInput = row.querySelector('input[type="text"]');
+                const name = nameInput ? nameInput.value.trim() : '';
+                if (!name) return;
+
+                const tokens = Array.from(row.querySelectorAll('.premium-input span')).map(span => span.firstChild.textContent.trim());
+                if (tokens.length) {
+                    attributes.push(tokens);
+                }
+            });
+
+            const tbody = document.getElementById('variants-matrix-tbody');
+            tbody.innerHTML = '';
+
+            if (attributes.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-3 text-center text-ink-muted dark:text-gray-500 font-medium">Add variant parameters to calculate permutations.</td></tr>`;
+                return;
+            }
+
+            // Generate cartesian combinatorics
+            const combos = attributes.reduce((a, b) => a.flatMap(d => b.map(e => [d, e].flat())));
+            
+            combos.forEach(combo => {
+                const label = Array.isArray(combo) ? combo.join(' / ') : combo;
+                const skuLabel = (Array.isArray(combo) ? combo.join('-') : combo).toUpperCase().replace(/\s+/g, '');
+                
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-gray-50/50 dark:hover:bg-[#191E1A] transition-colors';
+                tr.innerHTML = `
+                    <td class="p-3 font-semibold text-ink-dark dark:text-gray-200">${label}</td>
+                    <td class="p-3 font-mono text-[11px] text-brand-600 dark:text-brand-400 font-bold">${skuLabel}-SKU</td>
+                    <td class="p-3 text-right">
+                        <input type="text" value="+$0.00" class="w-16 px-2 py-1 bg-surface-bg dark:bg-[#1A1F1B] border border-gray-200 dark:border-dark-border rounded text-[11px] text-right font-semibold font-mono">
+                    </td>
+                    <td class="p-3 text-right">
+                        <input type="number" value="50" class="w-14 px-2 py-1 bg-surface-bg dark:bg-[#1A1F1B] border border-gray-200 dark:border-dark-border rounded text-[11px] text-center font-semibold font-mono">
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            triggerAutosave();
+        }
+
+        // Technical specs logic
+        function addTechnicalSpecRow() {
+            const container = document.getElementById('tech-specs-container');
+            const row = document.createElement('div');
+            row.className = 'flex items-center space-x-2 spec-row animate-pop-in';
+            row.innerHTML = `
+                <input type="text" placeholder="Attribute..." class="premium-input w-1/3 px-3 py-1.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[12px] font-semibold">
+                <input type="text" placeholder="Value..." class="premium-input flex-1 px-3 py-1.5 bg-surface-bg dark:bg-dark-bg border border-gray-200 dark:border-dark-border rounded text-[12px] font-medium">
+                <button type="button" onclick="removeSpecRow(this)" class="p-1.5 text-ink-muted hover:text-red-500"><i class="ph ph-trash"></i></button>
+            `;
+            container.appendChild(row);
+        }
+        function removeSpecRow(btn) {
+            btn.closest('.spec-row').remove();
+            triggerAutosave();
+        }
+
+        // Margin and Profit visual calculator
+        const inputPrice = document.getElementById('input-price');
+        const inputCost = document.getElementById('input-cost');
+        const calcMargin = document.getElementById('calc-margin');
+        const calcProfit = document.getElementById('calc-profit');
+
+        function calculateMargin() {
+            const price = parseFloat(inputPrice.value) || 0;
+            const cost = parseFloat(inputCost.value) || 0;
+
+            if (price > 0 && cost >= 0) {
+                const profit = price - cost;
+                const margin = (profit / price) * 100;
+                
+                calcProfit.innerText = `$${profit.toFixed(2)}`;
+                calcMargin.innerText = `${margin.toFixed(1)}%`;
+
+                if (margin <= 10) {
+                    calcProfit.className = 'font-mono font-semibold text-red-500';
+                    calcMargin.className = 'font-mono font-semibold text-red-500';
+                } else if (margin > 45) {
+                    calcProfit.className = 'font-mono font-semibold text-brand-600 dark:text-brand-400';
+                    calcMargin.className = 'font-mono font-semibold text-brand-600 dark:text-brand-400';
+                } else {
+                    calcProfit.className = 'font-mono font-semibold text-amber-500';
+                    calcMargin.className = 'font-mono font-semibold text-amber-500';
+                }
+            } else {
+                calcProfit.innerText = '--';
+                calcMargin.innerText = '--';
+                calcProfit.className = 'font-mono font-semibold text-ink-muted';
+                calcMargin.className = 'font-mono font-semibold text-ink-muted';
+            }
+            triggerAutosave();
+        }
+        inputPrice.addEventListener('input', calculateMargin);
+        inputCost.addEventListener('input', calculateMargin);
+
+        // Random barcode and SKU generators
+        function generateRandomSKU() {
+            const prefix = selectedCategory ? selectedCategory.substring(0, 3).toUpperCase() : 'PRD';
+            const random = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('input-sku').value = `${prefix}-ITEM-${random}`;
+            triggerAutosave();
+        }
+
+        // Simulated Autosave state notifier
+        const autosaveInd = document.getElementById('autosave-indicator');
+        let autosaveTimeout;
+        
+        function triggerAutosave() {
+            autosaveInd.innerHTML = '<i class="ph ph-spinner-gap animate-spin mr-1.5 text-brand-500"></i> Saving...';
+            autosaveInd.classList.remove('opacity-50');
+            
+            clearTimeout(autosaveTimeout);
+            autosaveTimeout = setTimeout(() => {
+                autosaveInd.innerHTML = '<i class="ph ph-cloud-check mr-1.5 text-brand-500"></i> Draft saved just now';
+                setTimeout(() => { autosaveInd.classList.add('opacity-50'); }, 1500);
+            }, 800);
+        }
+
+        // Publishing loop wizard modal sequence
+        function publishProduct() {
+            const overlay = document.getElementById('publish-overlay');
+            const overlayContent = document.getElementById('overlay-content');
+            
+            overlay.classList.add('active');
+            overlayContent.classList.replace('scale-95', 'scale-100');
+
+            // Sequential step checklist trigger
+            const steps = [
+                { id: 'state-0', label: 'Validating details...' },
+                { id: 'state-1', label: 'Compiling variations matrix...' },
+                { id: 'state-2', label: 'Generating barcodes & SKUs...' },
+                { id: 'state-3', label: 'Updating catalog index database...' }
+            ];
+
+            let delay = 0;
+            steps.forEach((step, idx) => {
+                setTimeout(() => {
+                    const row = document.getElementById(step.id);
+                    row.querySelector('span').className = 'text-brand-500 font-semibold flex items-center gap-2';
+                    row.querySelector('.animate-spin').classList.remove('hidden');
+                    
+                    // Complete previous row
+                    if (idx > 0) {
+                        const prev = document.getElementById(steps[idx - 1].id);
+                        prev.querySelector('span').className = 'text-brand-600 dark:text-brand-400 font-semibold flex items-center gap-2';
+                        prev.querySelector('span i').className = 'ph-fill ph-check-circle text-brand-500 text-sm';
+                        prev.querySelector('.animate-spin').classList.add('hidden');
+                    }
+                }, delay);
+                delay += 800;
+            });
+
+            // Post deployment barcode & confirm action buttons load
+            setTimeout(() => {
+                const last = document.getElementById(steps[steps.length - 1].id);
+                last.querySelector('span').className = 'text-brand-600 dark:text-brand-400 font-semibold flex items-center gap-2';
+                last.querySelector('span i').className = 'ph-fill ph-check-circle text-brand-500 text-sm';
+                last.querySelector('.animate-spin').classList.add('hidden');
+
+                // Load generated barcode card
+                document.getElementById('barcode-holder').classList.remove('hidden');
+                document.getElementById('barcode-holder').classList.add('flex animate-pop-in');
+                
+                // Show return button
+                document.getElementById('overlay-action').classList.remove('hidden');
+                document.getElementById('overlay-action').classList.add('animate-pop-in');
+
+                // Generate random UPC barcode value
+                const upc = Math.floor(100000000000 + Math.random() * 900000000000);
+                document.getElementById('barcode-number').innerText = upc;
+                document.getElementById('input-barcode').value = upc;
+            }, delay);
+        }
+
+        function closePublishOverlay() {
+            const overlay = document.getElementById('publish-overlay');
+            const overlayContent = document.getElementById('overlay-content');
+            
+            overlay.classList.remove('active');
+            overlayContent.classList.replace('scale-100', 'scale-95');
+
+            // Reset checklist UI states
+            const steps = ['state-0', 'state-1', 'state-2', 'state-3'];
+            steps.forEach(id => {
+                const row = document.getElementById(id);
+                row.querySelector('span').className = 'text-ink-muted dark:text-gray-500 flex items-center gap-2';
+                row.querySelector('span i').className = 'ph ph-circle text-gray-300 dark:text-gray-700';
+                row.querySelector('.animate-spin').classList.add('hidden');
+            });
+            document.getElementById('barcode-holder').classList.add('hidden');
+            document.getElementById('overlay-action').classList.add('hidden');
+
+            // Jump back to step 1
+            currentStep = 1;
+            updateUI(5, -1);
+        }
+
+        // Theme Toggle trigger
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        themeToggleBtn.addEventListener('click', function() {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.setItem('color-theme', 'dark');
+            } else {
+                localStorage.setItem('color-theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>

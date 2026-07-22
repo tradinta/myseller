@@ -1,0 +1,110 @@
+/* Scrollbar optimization */
+.hideScrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hideScrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Queue List Highlight Transition */
+.queueItem {
+  transition: background-color 0.2s ease, border-left-color 0.2s ease;
+  border-left: 3px solid transparent;
+}
+.queueItemActive {
+  background-color: #F8FAFC !important;
+  border-left-color: #627D98 !important;
+}
+:global(.dark) .queueItemActive {
+  background-color: #1C2738 !important;
+  border-left-color: #829AB1 !important;
+}
+
+/* Composer Tabs styling */
+.composerTab {
+  border-bottom: 2px solid transparent;
+  transition: all 0.15s ease;
+}
+.composerTabActive {
+  border-bottom-color: #627D98 !important;
+  color: #0F172A !important;
+  font-weight: 700 !important;
+}
+:global(.dark) .composerTabActive {
+  border-bottom-color: #829AB1 !important;
+  color: #F8FAFC !important;
+}
+
+/* Composer Internal note styling */
+.composerTabInternalActive {
+  border-bottom-color: #F59E0B !important;
+  color: #D97706 !important;
+  font-weight: 700 !important;
+}
+:global(.dark) .composerTabInternalActive {
+  border-bottom-color: #FBBF24 !important;
+  color: #FBBF24 !important;
+}
+
+/* Micro-interaction scaling */
+.btnPress {
+  transition: transform 0.05s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btnPress:active {
+  transform: scale(0.97);
+}
+
+/* Chat Message Bubbles */
+.msgBubble {
+  position: relative;
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.msgOut {
+  background-color: #F0F4F8;
+  color: #0F172A;
+  border-bottom-right-radius: 2px;
+}
+:global(.dark) .msgOut {
+  background-color: #1C2738;
+  color: #F8FAFC;
+}
+
+.msgIn {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #E2E8F0;
+  border-bottom-left-radius: 2px;
+}
+:global(.dark) .msgIn {
+  background-color: #131C2A;
+  color: #F8FAFC;
+  border-color: #2A3B4D;
+}
+
+.msgInternal {
+  background-color: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+}
+:global(.dark) .msgInternal {
+  background-color: #451A03;
+  color: #FDE68A;
+  border-color: #78350F;
+}
+
+/* Tab contents hidden/active classes */
+.viewContent {
+  display: none;
+  flex: 1;
+  overflow: hidden;
+}
+.viewContentActive {
+  display: flex;
+}

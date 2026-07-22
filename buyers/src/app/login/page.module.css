@@ -1,0 +1,114 @@
+/* Custom Checkbox */
+.checkbox {
+    appearance: none;
+    background-color: #fff;
+    margin: 0;
+    font: inherit;
+    color: currentColor;
+    width: 14px;
+    height: 14px;
+    border: 1px solid #D1D0CB;
+    border-radius: 2px;
+    display: grid;
+    place-content: center;
+    cursor: pointer;
+    transition: all 0.1s ease-in-out;
+}
+:global(.dark) .checkbox { background-color: #0F1110; border-color: #4B5563; }
+
+.checkbox::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    transform: scale(0);
+    transition: 120ms transform ease-in-out;
+    box-shadow: inset 1em 1em white;
+    background-color: white;
+    transform-origin: center;
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+.checkbox:checked { background-color: #7A8C74; border-color: #7A8C74; }
+:global(.dark) .checkbox:checked { background-color: #7A8C74; border-color: #7A8C74; }
+.checkbox:checked::before { transform: scale(1); }
+
+/* Glitch/Data effect for cover */
+.scanline {
+    background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.05));
+    background-size: 100% 4px;
+}
+:global(.dark) .scanline {
+    background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0) 50%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.02));
+    background-size: 100% 4px;
+}
+
+/* Toast Notification */
+.toastNotify {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    padding: 12px 16px;
+    border-radius: 4px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    max-width: 360px;
+    animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+:global(.dark) .toastNotify {
+    background-color: #1A1D1B;
+    border-color: #2F3330;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%) translateY(0);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0) translateY(0);
+        opacity: 1;
+    }
+}
+
+.inlineError {
+    animation: fadeInSlideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.shakeForgotAnim {
+    display: inline-block;
+    animation: shakeAndGlow 0.6s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shakeAndGlow {
+    10%, 90% {
+        transform: translate3d(-1px, 0, 0);
+        color: #ef4444;
+    }
+    20%, 80% {
+        transform: translate3d(2px, 0, 0);
+        color: #ef4444;
+    }
+    30%, 50%, 70% {
+        transform: translate3d(-3px, 0, 0) scale(1.05);
+    }
+    40%, 60% {
+        transform: translate3d(3px, 0, 0) scale(1.05);
+    }
+}
+

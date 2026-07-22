@@ -1,0 +1,116 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import Link from 'next/link';
+
+export default function RefundsPage() {
+    const [isDarkMode, setIsDarkMode] = useState(false);
+    
+    useEffect(() => {
+        if (document.documentElement.classList.contains('dark')) {
+            setIsDarkMode(true);
+        }
+    }, []);
+
+    const toggleTheme = () => {
+        setIsDarkMode(!isDarkMode);
+        if (!isDarkMode) {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('color-theme', 'dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('color-theme', 'light');
+        }
+    };
+
+    return (
+        <div className="min-h-screen bg-surface-bg dark:bg-dark-bg text-ink-dark dark:text-gray-100 font-sans text-[13px] antialiased flex flex-col transition-colors duration-300">
+            <Header 
+                isDarkMode={isDarkMode} 
+                toggleTheme={toggleTheme} 
+                cartItemCount={3} 
+                setIsCartOpen={() => {}} 
+            />
+
+            {/* Hero Section */}
+            <div className="bg-white dark:bg-[#161917] border-b border-gray-200 dark:border-dark-border py-16 relative overflow-hidden transition-colors duration-300">
+                <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-brand-50 to-transparent dark:from-brand-900/10 opacity-50"></div>
+                <div className="max-w-[1200px] mx-auto px-6 relative z-10 flex flex-col md:flex-row justify-between items-end gap-6">
+                    <div className="max-w-2xl">
+                        <span className="bg-brand-50 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300 px-2 py-1 rounded-xs text-[10px] font-bold uppercase tracking-wider border border-brand-200 dark:border-brand-500/30 mb-4 inline-block shadow-sm">Legal Framework</span>
+                        <h1 className="text-4xl md:text-5xl font-bold text-ink-dark dark:text-gray-100 tracking-tight mb-4">Refund Policy</h1>
+                        <p className="text-[15px] text-ink-muted dark:text-gray-500 leading-relaxed">Our policy regarding returns, refunds, and exchanges.</p>
+                    </div>
+                    <div className="text-left md:text-right">
+                        <span className="text-[11px] font-mono text-ink-muted dark:text-gray-500 block mb-1 uppercase tracking-widest">Effective Date</span>
+                        <span className="font-semibold text-ink-dark dark:text-gray-200 text-[14px]">July 15, 2026</span>
+                    </div>
+                </div>
+            </div>
+
+            <div className="flex-1 w-full max-w-[1200px] mx-auto px-6 py-12 transition-colors duration-300">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
+                    
+                    {/* Navigation Sidebar */}
+                    <aside className="md:col-span-3">
+                        <div className="sticky top-8">
+                            <h3 className="text-[10px] font-semibold text-ink-muted dark:text-gray-500 uppercase tracking-wider mb-4">Legal Directory</h3>
+                            <nav className="flex flex-col space-y-1">
+                                <Link href="/legal/terms" className="px-3 py-2.5 rounded-sm font-medium transition-all duration-200 border text-[13px] border-transparent text-ink-muted dark:text-gray-500 hover:text-ink-dark dark:hover:text-gray-200 hover:bg-surface-card/50 dark:hover:bg-dark-card/50">
+                                    Terms of Service
+                                </Link>
+                                <Link href="/legal/privacy" className="px-3 py-2.5 rounded-sm font-medium transition-all duration-200 border text-[13px] border-transparent text-ink-muted dark:text-gray-500 hover:text-ink-dark dark:hover:text-gray-200 hover:bg-surface-card/50 dark:hover:bg-dark-card/50">
+                                    Privacy Policy
+                                </Link>
+                                <Link href="/legal/refunds" className="px-3 py-2.5 rounded-sm font-medium transition-all duration-200 border text-[13px] bg-surface-card dark:bg-dark-card border-gray-200 dark:border-dark-border text-ink-dark dark:text-gray-100 shadow-sm translate-x-1">
+                                    Refund Policy
+                                </Link>
+                                <Link href="/legal/cookie-policy" className="px-3 py-2.5 rounded-sm font-medium transition-all duration-200 border text-[13px] border-transparent text-ink-muted dark:text-gray-500 hover:text-ink-dark dark:hover:text-gray-200 hover:bg-surface-card/50 dark:hover:bg-dark-card/50">
+                                    Cookie Policy
+                                </Link>
+                            </nav>
+                            
+                            <div className="mt-8 pt-8 border-t border-gray-200 dark:border-dark-border">
+                                <p className="text-[12px] text-ink-muted dark:text-gray-500 leading-relaxed mb-4">
+                                    Have questions regarding our policies or data protection practices?
+                                </p>
+                                <button className="bg-white dark:bg-dark-card border border-gray-200 dark:border-dark-border text-ink-dark dark:text-gray-200 px-4 py-2 rounded-sm text-[12px] font-medium hover:border-brand-400 dark:hover:border-brand-500 transition-colors shadow-sm w-full btn-press">
+                                    Contact Legal Team
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+
+                    {/* Content Area */}
+                    <main className="md:col-span-8 md:col-start-5">
+                        <div className="prose prose-sm dark:prose-invert max-w-none">
+                            <h2 className="text-[20px] font-bold text-ink-dark dark:text-gray-100 mt-10 mb-4 tracking-tight">1. Eligibility</h2>
+                            <p className="text-[14px] text-ink-base dark:text-gray-400 leading-relaxed mb-6">To be eligible for a refund, the item must be unused, in its original packaging, and returned within 30 days of the purchase date.</p>
+
+                            <h2 className="text-[20px] font-bold text-ink-dark dark:text-gray-100 mt-10 mb-4 tracking-tight">2. Process</h2>
+                            <p className="text-[14px] text-ink-base dark:text-gray-400 leading-relaxed mb-6">To initiate a return, contact our support team with your order number and reason for return. We will provide instructions on how to send your item back.</p>
+
+                            <h2 className="text-[20px] font-bold text-ink-dark dark:text-gray-100 mt-10 mb-4 tracking-tight">3. Exceptions</h2>
+                            <p className="text-[14px] text-ink-base dark:text-gray-400 leading-relaxed mb-6">Custom-made or personalized items, perishable goods, and digital downloads are exempt from being returned.</p>
+
+                            <h2 className="text-[20px] font-bold text-ink-dark dark:text-gray-100 mt-10 mb-4 tracking-tight">4. Processing Time</h2>
+                            <p className="text-[14px] text-ink-base dark:text-gray-400 leading-relaxed mb-6">Once your return is received and inspected, we will notify you of the approval or rejection of your refund. If approved, the refund will be processed to your original method of payment within 5-7 business days.</p>
+                        </div>
+                        
+                        <div className="mt-16 pt-8 border-t border-gray-200 dark:border-dark-border flex justify-between items-center">
+                            <p className="text-[12px] font-mono text-ink-muted dark:text-gray-500">Document ID: POL-REF-2026</p>
+                            <button className="text-[12px] font-medium text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition-colors flex items-center btn-press">
+                                <i className="ph ph-download-simple mr-1.5"></i> Download PDF
+                            </button>
+                        </div>
+                    </main>
+
+                </div>
+            </div>
+
+            <Footer />
+        </div>
+    );
+}

@@ -1,0 +1,15 @@
+.variantRadio:checked + div {
+  border-color: var(--color-brand-500);
+  box-shadow: 0 0 0 1px var(--color-brand-500);
+}
+
+:global(.dark) .variantRadio:checked + div {
+  border-color: var(--color-brand-400);
+  box-shadow: 0 0 0 1px var(--color-brand-400);
+}
+
+.numberInput::-webkit-inner-spin-button, 
+.numberInput::-webkit-outer-spin-button { 
+  -webkit-appearance: none; 
+  margin: 0; 
+}

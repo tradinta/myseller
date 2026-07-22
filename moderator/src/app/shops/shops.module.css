@@ -1,0 +1,24 @@
+.rowHover {
+  transition: background-color 0.15s ease;
+}
+
+.rowHover:hover {
+  background-color: var(--color-dark-hover);
+}
+
+.hideScrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hideScrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.btnPress {
+  transition: transform 0.05s ease, background-color 0.15s ease;
+}
+
+.btnPress:active {
+  transform: scale(0.97);
+}

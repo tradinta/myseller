@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-900: var(--brand-900);
+
+  --color-ink-dark: var(--text-primary);
+  --color-ink-base: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-surface-bg: var(--bg-color);
+  --color-dark-bg: var(--card-bg);
+  --color-dark-hover: var(--hover-bg);
+  --color-dark-border: var(--border-color);
+  --color-dark-card: var(--card-bg);
+}
+
+:root {
+  /* Brand */
+  --brand-50: #F2F4F1;
+  --brand-100: #E1E5DF;
+  --brand-400: #94A38F;
+  --brand-500: #7A8C74;
+  --brand-600: #62735C;
+  --brand-900: #2C3629;
+
+  /* Backgrounds & Surfaces */
+  --bg-color: #F5F4F1;
+  --card-bg: #FFFFFF;
+  --hover-bg: #FDFCFB;
+  --border-color: #E5E7EB;
+
+  /* Text Colors */
+  --text-primary: #262422;
+  --text-secondary: #524F4B;
+  --text-muted: #8A8681;
+
+  /* Status Colors */
+  --status-pending-bg: #FDF3E1;
+  --status-pending-text: #B87503;
+  --status-processing-bg: #E6F0F9;
+  --status-processing-text: #216298;
+  --status-shipped-bg: #EBF4EA;
+  --status-shipped-text: #3A7033;
+  --status-cancelled-bg: #F9E8E8;
+  --status-cancelled-text: #9B2A2A;
+
+  /* Shadows */
+  --shadow-dense: 0 1px 2px rgba(38, 36, 34, 0.05), 0 1px 3px rgba(38, 36, 34, 0.02);
+
+  /* Shared Radii */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+}
+
+.dark {
+  --bg-color: #0F1110;
+  --card-bg: #161917;
+  --hover-bg: #1D211E;
+  --border-color: #282D29;
+
+  --text-primary: #F3F4F6;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+
+  --shadow-dense: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.2);
+
+  --status-pending-bg: rgba(245, 158, 11, 0.1);
+  --status-pending-text: #fbbf24;
+  --status-processing-bg: rgba(59, 130, 246, 0.1);
+  --status-processing-text: #60a5fa;
+  --status-shipped-bg: rgba(122, 140, 116, 0.1);
+  --status-shipped-text: #94A38F;
+  --status-cancelled-bg: rgba(239, 68, 68, 0.1);
+  --status-cancelled-text: #f87171;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0;
+  color: inherit;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--brand-100);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-400);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+.btn-press {
+  transition: transform 0.05s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btn-press:active {
+  transform: scale(0.95);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

@@ -1,0 +1,249 @@
+.scrollContainer {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  width: 100%;
+}
+
+.pageContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-primary);
+  background-color: var(--bg-color);
+  font-family: inherit;
+}
+
+/* Store Context Header styling matching HTML design */
+.contextHeader {
+  background-color: var(--card-bg);
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: 10;
+}
+
+@media (min-width: 640px) {
+  .contextHeader {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.storeMetaBlock {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logoOuter {
+  width: 3rem;
+  height: 3rem;
+  background-color: var(--hover-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.logoInner {
+  width: 100%;
+  height: 100%;
+  background-color: #1A1D1B;
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.logoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+}
+
+.storeInfoText {
+  display: flex;
+  flex-direction: column;
+}
+
+.storeTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.storeTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  margin: 0;
+}
+
+.storeLinksRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.storeLinksRow span:first-child {
+  color: var(--text-secondary);
+}
+
+/* Global status badges mapped to states */
+.badgeUnverified {
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  color: #F59E0B;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-xs);
+}
+
+.badgePending {
+  background-color: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  color: #3B82F6;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-xs);
+}
+
+.badgeVerified {
+  background-color: rgba(122, 140, 116, 0.15);
+  border: 1px solid rgba(122, 140, 116, 0.35);
+  color: var(--brand-500);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-xs);
+}
+
+/* Tab navigation switcher matching HTML design exactly */
+.tabNavWrapper {
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tabNavInner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.tabNavItem {
+  padding: 0.75rem 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.tabNavItem:hover {
+  color: var(--text-primary);
+}
+
+.tabNavItemActive {
+  color: var(--text-primary) !important;
+  border-bottom-color: var(--brand-500) !important;
+}
+
+.pulseDot {
+  margin-left: 0.375rem;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background-color: #F59E0B;
+  animation: pulseLight 1.5s infinite ease-in-out;
+}
+
+@keyframes pulseLight {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Scrollable subtab content layout */
+.subtabContentArea {
+  padding: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .subtabContentArea {
+    padding: 2rem;
+  }
+}
+
+.subtabContentInner {
+  max-width: 76rem; /* Expanded from 56rem to fit split layout on desktop */
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+/* Loading animations & placeholders */
+.loadingContainer {
+  padding: 2rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.pulseBlock {
+  background-color: var(--hover-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  animation: pulseAnim 1.5s infinite ease-in-out;
+}
+
+.glassCard {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+@keyframes pulseAnim {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}

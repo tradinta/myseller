@@ -1,0 +1,75 @@
+.checkbox {
+  appearance: none;
+  background-color: #fff;
+  margin: 0;
+  font: inherit;
+  color: currentColor;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #D1D0CB;
+  border-radius: 2px;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: all 0.1s ease-in-out;
+}
+
+:global(.dark) .checkbox {
+  background-color: #0F1110;
+  border-color: #4B5563;
+}
+
+.checkbox::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  box-shadow: inset 1em 1em white;
+  background-color: white;
+  transform-origin: center;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.checkbox:checked {
+  background-color: var(--color-brand-500);
+  border-color: var(--color-brand-500);
+}
+
+:global(.dark) .checkbox:checked {
+  background-color: var(--color-brand-500);
+  border-color: var(--color-brand-500);
+}
+
+.checkbox:checked::before {
+  transform: scale(1);
+}
+
+.rangeSlider {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+}
+
+.rangeSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 12px;
+  width: 12px;
+  border-radius: 2px;
+  background: var(--color-brand-500);
+  cursor: pointer;
+  margin-top: -5px;
+  border: 1px solid var(--color-brand-600);
+}
+
+.rangeSlider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 2px;
+  cursor: pointer;
+  background: var(--color-brand-100);
+  border-radius: 1px;
+}
+
+:global(.dark) .rangeSlider::-webkit-slider-runnable-track {
+  background: var(--color-dark-border);
+}

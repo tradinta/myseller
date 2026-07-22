@@ -1,0 +1,16 @@
+[
+  {
+    "id": "REP-KYC-1053",
+    "severity": "HIGH",
+    "entityType": "SELLER",
+    "entityName": "Rseem electronics",
+    "entitySub": "ID: VgKtfcZ6t5ldIKDXqnzyPjBKZjiJFnFq",
+    "category": "Suspected KYC Fraud",
+    "source": "Compliance Officer",
+    "confidence": 85,
+    "age": "1m ago",
+    "description": "Compliance flag triggered during KYC Verification. Reason: revoked. Notes: Verification manually revoked by Compliance Admin..",
+    "status": "pending",
+    "notes": ""
+  }
+]

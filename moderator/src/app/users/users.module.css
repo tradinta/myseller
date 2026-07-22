@@ -1,0 +1,74 @@
+/* Scrollbar refinement */
+.hideScrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hideScrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Row Hover state matching design theme */
+.rowHover {
+  transition: background-color 0.15s ease;
+}
+.rowHover:hover {
+  background-color: #F8FAFC !important;
+}
+:global(.dark) .rowHover:hover {
+  background-color: #1C2738 !important;
+}
+
+/* Button micro-interaction */
+.btnPress {
+  transition: transform 0.05s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.btnPress:active {
+  transform: scale(0.97);
+}
+
+/* Right Drawer Slide-over and Backdrop animations */
+.drawerBackdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.30s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drawerBackdropActive {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+:global(.dark) .drawerBackdrop {
+  background-color: rgba(11, 15, 25, 0.8);
+}
+
+.drawerContainer {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  max-width: 550px;
+  background-color: #ffffff;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  z-index: 55;
+  transform: translateX(100%);
+  transition: transform 0.30s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #E2E8F0;
+}
+
+.drawerContainerActive {
+  transform: translateX(0);
+}
+
+:global(.dark) .drawerContainer {
+  background-color: #131C2A;
+  border-left-color: #2A3B4D;
+}

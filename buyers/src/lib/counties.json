@@ -1,0 +1,284 @@
+[
+  {
+    "name": "Mombasa",
+    "code": 1,
+    "capital": "Mombasa",
+    "towns": ["Mombasa", "Likoni", "Changamwe", "Kisauni", "Nyali", "Jomvu"]
+  },
+  {
+    "name": "Kwale",
+    "code": 2,
+    "capital": "Kwale",
+    "towns": ["Kwale", "Ukunda", "Diani Beach", "Msambweni", "Kinango", "Lunga Lunga", "Matuga"]
+  },
+  {
+    "name": "Kilifi",
+    "code": 3,
+    "capital": "Kilifi",
+    "towns": ["Kilifi", "Malindi", "Watamu", "Mtwapa", "Mariakani", "Kaloleni", "Mazeras", "Gongoni"]
+  },
+  {
+    "name": "Tana River",
+    "code": 4,
+    "capital": "Hola",
+    "towns": ["Hola", "Bura", "Garsen", "Madogo", "Kipini"]
+  },
+  {
+    "name": "Lamu",
+    "code": 5,
+    "capital": "Lamu",
+    "towns": ["Lamu", "Mpeketoni", "Faza", "Kiunga", "Hindi", "Witu"]
+  },
+  {
+    "name": "Taita-Taveta",
+    "code": 6,
+    "capital": "Mwatate",
+    "towns": ["Voi", "Taveta", "Mwatate", "Wundanyi", "Bura", "Maungu"]
+  },
+  {
+    "name": "Garissa",
+    "code": 7,
+    "capital": "Garissa",
+    "towns": ["Garissa", "Dadaab", "Modogashe", "Masalani", "Bura"]
+  },
+  {
+    "name": "Wajir",
+    "code": 8,
+    "capital": "Wajir",
+    "towns": ["Wajir", "Habaswein", "Griftu", "Bute", "Tarbaj"]
+  },
+  {
+    "name": "Mandera",
+    "code": 9,
+    "capital": "Mandera",
+    "towns": ["Mandera", "El Wak", "Rhamu", "Takaba", "Banissa", "Lafey"]
+  },
+  {
+    "name": "Marsabit",
+    "code": 10,
+    "capital": "Marsabit",
+    "towns": ["Marsabit", "Moyale", "Laisamis", "North Horr", "Loiyangalani", "Sololo"]
+  },
+  {
+    "name": "Isiolo",
+    "code": 11,
+    "capital": "Isiolo",
+    "towns": ["Isiolo", "Garba Tula", "Merti", "Kinna"]
+  },
+  {
+    "name": "Meru",
+    "code": 12,
+    "capital": "Meru",
+    "towns": ["Meru", "Maua", "Nkubu", "Timau", "Mikinduri", "Laare", "Mutuati"]
+  },
+  {
+    "name": "Tharaka-Nithi",
+    "code": 13,
+    "capital": "Kathwana",
+    "towns": ["Chuka", "Chogoria", "Marimanti", "Kathwana", "Gatanga"]
+  },
+  {
+    "name": "Embu",
+    "code": 14,
+    "capital": "Embu",
+    "towns": ["Embu", "Runyenjes", "Siakago", "Kiritiri", "Ishiara"]
+  },
+  {
+    "name": "Kitui",
+    "code": 15,
+    "capital": "Kitui",
+    "towns": ["Kitui", "Mwingi", "Mutomo", "Kwa Vonza", "Kabati", "Migwani"]
+  },
+  {
+    "name": "Machakos",
+    "code": 16,
+    "capital": "Machakos",
+    "towns": ["Machakos", "Athi River", "Mlolongo", "Syokimau", "Kangundo", "Tala", "Matuu", "Wote", "Mwala", "Kathiani"]
+  },
+  {
+    "name": "Makueni",
+    "code": 17,
+    "capital": "Wote",
+    "towns": ["Wote", "Makindu", "Kibwezi", "Mtito Andei", "Emali", "Sultan Hamud", "Kikima"]
+  },
+  {
+    "name": "Nyandarua",
+    "code": 18,
+    "capital": "Ol Kalou",
+    "towns": ["Ol Kalou", "Njabini", "Engineer", "Mai Mahiu", "Ndaragwa", "Mirangine"]
+  },
+  {
+    "name": "Nyeri",
+    "code": 19,
+    "capital": "Nyeri",
+    "towns": ["Nyeri", "Karatina", "Othaya", "Mukurwe-ini", "Naro Moru", "Mweiga", "Kiawara"]
+  },
+  {
+    "name": "Kirinyaga",
+    "code": 20,
+    "capital": "Kerugoya/Kutus",
+    "towns": ["Kerugoya", "Kutus", "Wanguru (Mwea)", "Sagana", "Kagio", "Kianyaga"]
+  },
+  {
+    "name": "Murang'a",
+    "code": 21,
+    "capital": "Murang'a",
+    "towns": ["Murang'a", "Kenol", "Maragua", "Kangema", "Kigumo", "Gatanga", "Kandara"]
+  },
+  {
+    "name": "Kiambu",
+    "code": 22,
+    "capital": "Kiambu",
+    "towns": ["Kiambu", "Thika", "Ruiru", "Kikuyu", "Juja", "Limuru", "Karuri", "Githunguri", "Gatundu", "Wangige"]
+  },
+  {
+    "name": "Turkana",
+    "code": 23,
+    "capital": "Lodwar",
+    "towns": ["Lodwar", "Kakuma", "Lokichogio", "Lokori", "Lokitaung", "Kalokol"]
+  },
+  {
+    "name": "West Pokot",
+    "code": 24,
+    "capital": "Kapenguria",
+    "towns": ["Kapenguria", "Makutano", "Chepareria", "Sigor", "Ortum"]
+  },
+  {
+    "name": "Samburu",
+    "code": 25,
+    "capital": "Maralal",
+    "towns": ["Maralal", "Baragoi", "Archers Post", "Wamba", "Suguta Marmar"]
+  },
+  {
+    "name": "Trans-Nzoia",
+    "code": 26,
+    "capital": "Kitale",
+    "towns": ["Kitale", "Endebess", "Kiminini", "Kapsara", "Saboti"]
+  },
+  {
+    "name": "Uasin Gishu",
+    "code": 27,
+    "capital": "Eldoret",
+    "towns": ["Eldoret", "Burnt Forest", "Matunda", "Turbo", "Moiben"]
+  },
+  {
+    "name": "Elgeyo-Marakwet",
+    "code": 28,
+    "capital": "Iten",
+    "towns": ["Iten", "Kapsowar", "Chepkorio", "Flax", "Tot"]
+  },
+  {
+    "name": "Nandi",
+    "code": 29,
+    "capital": "Kapsabet",
+    "towns": ["Nandi Hills", "Kaptumo", "Mosoriot", "Kaiboi", "Kapsabet"]
+  },
+  {
+    "name": "Baringo",
+    "code": 30,
+    "capital": "Kabarnet",
+    "towns": ["Kabarnet", "Eldama Ravine", "Marigat", "Mogotio", "Chemalingot"]
+  },
+  {
+    "name": "Laikipia",
+    "code": 31,
+    "capital": "Rumuruti",
+    "towns": ["Nanyuki", "Nyahururu", "Rumuruti", "Kinamba", "Doldol", "Wiyumiririe"]
+  },
+  {
+    "name": "Nakuru",
+    "code": 32,
+    "capital": "Nakuru",
+    "towns": ["Nakuru", "Naivasha", "Gilgil", "Molo", "Njoro", "Rongai", "Mai Mahiu", "Bahati"]
+  },
+  {
+    "name": "Narok",
+    "code": 33,
+    "capital": "Narok",
+    "towns": ["Narok", "Kilgoris", "Mulot", "Ololulung'a", "Nairagie Enkare"]
+  },
+  {
+    "name": "Kajiado",
+    "code": 34,
+    "capital": "Kajiado",
+    "towns": ["Kajiado", "Kitengela", "Ngong", "Ongata Rongai", "Kiserian", "Loitokitok", "Isinya", "Namanga"]
+  },
+  {
+    "name": "Kericho",
+    "code": 35,
+    "capital": "Kericho",
+    "towns": ["Kericho", "Litein", "Kipkelion", "Londiani", "Sondu"]
+  },
+  {
+    "name": "Bomet",
+    "code": 36,
+    "capital": "Bomet",
+    "towns": ["Bomet", "Sotik", "Silibwet", "Mogogosiek", "Ndanai"]
+  },
+  {
+    "name": "Kakamega",
+    "code": 37,
+    "capital": "Kakamega",
+    "towns": ["Kakamega", "Mumias", "Lugari", "Malava", "Navakholo", "Shinyalu", "Butere", "Khwisero"]
+  },
+  {
+    "name": "Vihiga",
+    "code": 38,
+    "capital": "Vihiga",
+    "towns": ["Vihiga", "Mbale", "Luanda", "Chavakali", "Majengo", "Kilingili"]
+  },
+  {
+    "name": "Bungoma",
+    "code": 39,
+    "capital": "Bungoma",
+    "towns": ["Bungoma", "Webuye", "Kimilili", "Chwele", "Sirisia", "Malakisi", "Bumula"]
+  },
+  {
+    "name": "Busia",
+    "code": 40,
+    "capital": "Busia",
+    "towns": ["Busia", "Malaba", "Nambale", "Port Victoria", "Bumala", "Funyula"]
+  },
+  {
+    "name": "Siaya",
+    "code": 41,
+    "capital": "Siaya",
+    "towns": ["Siaya", "Bondo", "Ugunja", "Yala", "Usenge", "Ndori", "Luanda Kotieno"]
+  },
+  {
+    "name": "Kisumu",
+    "code": 42,
+    "capital": "Kisumu",
+    "towns": ["Kisumu", "Ahero", "Maseno", "Muhoroni", "Chemelil", "Kombewa", "Awasi"]
+  },
+  {
+    "name": "Homa Bay",
+    "code": 43,
+    "capital": "Homa Bay",
+    "towns": ["Homa Bay", "Mbita", "Oyugis", "Ndhiwa", "Kendu Bay", "Sindo"]
+  },
+  {
+    "name": "Migori",
+    "code": 44,
+    "capital": "Migori",
+    "towns": ["Migori", "Awendo", "Rongo", "Isebania", "Kehancha", "Suna", "Muhuru Bay"]
+  },
+  {
+    "name": "Kisii",
+    "code": 45,
+    "capital": "Kisii",
+    "towns": ["Kisii", "Ogembo", "Suneka", "Keroka", "Nyacheki", "Nyamarambe"]
+  },
+  {
+    "name": "Nyamira",
+    "code": 46,
+    "capital": "Nyamira",
+    "towns": ["Nyamira", "Keroka", "Nyansiongo", "Nyamaiya", "Manga", "Kebirigo"]
+  },
+  {
+    "name": "Nairobi",
+    "code": 47,
+    "capital": "Nairobi City",
+    "towns": ["Nairobi City", "Westlands", "Karen", "Lang'ata", "Dagoretti", "Kasarani", "Embakasi", "Kibera", "Mathare", "Pumwani", "Eastleigh"]
+  }
+]

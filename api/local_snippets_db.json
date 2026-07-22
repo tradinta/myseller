@@ -1,0 +1,12 @@
+[
+  {
+    "id": "snp-1",
+    "title": "Apology & Replace",
+    "content": "Hi {{name}},\n\nI am incredibly sorry to hear that your {{product}} arrived damaged. We take pride in our secure wrapping, so it is disappointing to see this occurred during shipping. \n\nI have just processed a free replacement order for you which will ship out first thing tomorrow with expedited delivery. You do not need to ship the damaged item back.\n\nWarm regards,\nSarah Miller\nMySeller Support"
+  },
+  {
+    "id": "snp-2",
+    "title": "Thank You (5 Star)",
+    "content": "Hi {{name}},\n\nThank you so much for the stellar review! We are absolutely thrilled to hear that you love the quality of your {{product}}. \n\nWe appreciate you choosing our shop, and we look forward to crafting more beautiful items for your collection soon!\n\nBest regards,\nSarah Miller\nMySeller Support"
+  }
+]
